@@ -1,0 +1,5 @@
+# Generated ACL results; commit scripts, not cached activation tensors or plots
+outputs/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
