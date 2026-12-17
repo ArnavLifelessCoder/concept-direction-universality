@@ -1,41 +1,43 @@
 # ACL Main-Track Improvements (separate from WiML experiments)
 
 This folder contains **new ACL validation experiments only**. The original
-\`src/\`, \`notebooks/\`, \`paper/\` and published reports are left untouched.
-Work on branch \`acl-maintrack-experiments\`; do not merge into \`main\` until reviewed.
+`src/`, `notebooks/`, `paper/` and published reports are left untouched.
+Work on branch `acl-maintrack-experiments`; do not merge into `main` until reviewed.
 
 ## Co-author handoff: what to run
 
 **Environment:** Kaggle notebook with a GPU (T4/P100) for extraction, or a
 machine with Python + PyTorch. Geometry analysis itself is CPU-only.
 
-1. Open \`notebooks/00_prepare_cache.ipynb\` in Kaggle with Internet and a GPU.
-   Run cells in order. If the cached \`pos_*.pt\` and \`neg_*.pt\` tensors for
-   Qwen2.5-3B-Instruct are already available, **skip this step**.
-2. In the **same Kaggle session**, open \`notebooks/01_geometry_calibration.ipynb\`.
-   Run all cells. It auto-uses the existing cache from \`results/activations/\`.
-   Alternatively, configure \`ACTIVATION_DIR_OVERRIDE\` to point at an attached
-   Kaggle Dataset folder containing those \`.pt\` files.
-3. Download \`acl_improvements/outputs/geometry/\` (CSV, JSON, PNG). Send the
+1. Open `notebooks/01_geometry_calibration.ipynb` in Kaggle. Enable
+   **Internet and GPU**, then click **Run All**. The notebook clones this
+   branch, checks for real cached activations, and extracts missing caches
+   using the original pipeline. A pre-extraction-only notebook is also
+   available as `00_prepare_cache.ipynb` for advanced users.
+2. If you already have cached `pos_*.pt` and `neg_*.pt` tensors attached
+   as a Kaggle Dataset, point `ACTIVATION_DIR_OVERRIDE` at that folder;
+   then the analysis itself runs on CPU. Kaggle sessions do NOT automatically
+   share files between separate notebooks.
+3. Download `acl_improvements/outputs/geometry/` (CSV, JSON, PNG). Send the
    complete folder, notebook output, Git commit SHA, and any error trace.
-4. **Do not report results from synthetic data as scientific results.** The
-   first notebook operates on real cached activations and fails if missing.
+4. **Never report synthetic data as results.** The main notebook requires
+   real activations and fails loudly if data are missing or incomplete.
 
 Only parameters to adjust in notebook 01:
-- \`MODEL_KEYS\`: by default Qwen2.5-3B-Instruct.
-- \`LAYERS\`: default [5, 18, 30] for quick validation. Set to
-  \`list(range(36))\` for complete Qwen layer curves.
-- \`N_BOOT\`, \`N_PERM\`, \`N_SPLITS\`: use 1000, 1000, 200 for paper results.
-- \`BALANCE_DOMAINS\`: default True, subsamples each domain to the minimum
+- `MODEL_KEYS`: by default Qwen2.5-3B-Instruct.
+- `LAYERS`: default [5, 18, 30] for quick validation. Set to
+  `list(range(36))` for complete Qwen layer curves.
+- `N_BOOT`, `N_PERM`, `N_SPLITS`: use 1000, 1000, 200 for paper results.
+- `BALANCE_DOMAINS`: default True, subsamples each domain to the minimum
   number of pairs using the same fixed seed on every layer.
 
 **Critical:** Original activation files were gitignored and are NOT included in
-the repository. Existing \`new_results_final/*.json\` reports cannot replace
+the repository. Existing `new_results_final/*.json` reports cannot replace
 the raw paired activations needed for split-half and label-swap tests.
 
 ## Why Experiment 01 exists
 
-Original paper: compare \`cos(domain_direction, pooled_global_direction)\` where
+Original paper: compare `cos(domain_direction, pooled_global_direction)` where
 the global vector includes that very same domain. This inflates similarity:
 four mutually orthogonal equal-length directions each have cosine 0.5 with
 their own mean. Experiment 01 additionally computes:
@@ -72,7 +74,7 @@ outputs. Existing numerical results are **not** silently changed by this folder.
 
 ## Output convention
 
-\`\`\`text
+```text
 acl_improvements/
   README.md
   geometry_calibration.py
@@ -81,15 +83,15 @@ acl_improvements/
     01_geometry_calibration.ipynb
   tests/test_geometry.py
   outputs/geometry/             # generated, gitignored
-\`\`\`
+```
 
 ## CPU test command
 
 From the repository root:
 
-\`\`\`bash
+```bash
 python -m pytest acl_improvements/tests -q
-\`\`\`
+```
 
 All research runs should record: code commit SHA, Python/torch/transformers
 versions, model revision, dataset manifest/hash, random seed, layer indices,
