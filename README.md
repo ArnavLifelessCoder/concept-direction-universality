@@ -1,4 +1,4 @@
-# How Universal Are Concept Directions? A Controlled Stress-Test of Representation Engineering Under RLHF
+# How Universal Are Concept Directions? A Controlled Stress-Test of Representation Engineering Under RLHF (Accepted at WiML @NeurIPS 2026
 
 ## Research Question
 
