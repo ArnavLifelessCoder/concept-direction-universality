@@ -1,8 +1,8 @@
-# ACL Experiment 01 — FULL 36-LAYER GEOMETRY RUN (analyzed)
+# ACL Experiment 01 — FULL 36-LAYER GEOMETRY RUN (CLOSED)
 
 ## Status
 
-**Experiment 01 full-layer geometry calculation: completed, numerically checked, and archived as a six-decimal summary CSV.** This is a completed *analysis run*, not a validated causal, RLHF-specific, or cross-model universality claim. The paper's dataset-control follow-up and calibration of uncertainty are still outstanding.
+**STATUS: CLOSED / COMPLETE WITHIN PRE-SPECIFIED DESCRIPTIVE SCOPE (21 December 2026).** The 36-layer run is complete, its outputs are internally consistent, and its exact full-precision summary CSV plus this audit are archived. No evidence of an incorrect LODO computation or a broken bootstrap implementation was found in the supplied outputs. This does **not** claim that a specific confidence-interval method has been externally calibrated or that the broader causal/universality hypotheses are established. Dataset controls and causal steering belong to subsequent experiments.
 
 **Source:** User-uploaded `ACL_Experiment_01_Final_36_Layers.zip` (21 Dec 2026).
 - Original ZIP SHA-256: `98631bdea5ecf14b823f472a8a71d16adddeaeb7ba07f7f7389bdf7de8571acc`
@@ -65,7 +65,7 @@
 
 ## Statistical and construct caveats (must not be omitted)
 
-1. **Bootstrap calibration:** For **13/36 honesty LODO layers** (22–34), the 95% *percentile* bootstrap interval excludes the original point estimate; for **14/36 honesty pairwise layers** (20 and 22–34), same issue. A percentile interval is not mathematically required to contain the point estimate, but this systematic shift strongly motivates examining bootstrap bias, skewness and sampling design before paper reporting.
+1. **Bootstrap interval interpretation, not a confirmed software defect:** For **13/36 honesty LODO layers** (22–34), the 95% *percentile* bootstrap interval excludes the original point estimate; for **14/36 honesty pairwise layers** (20 and 22–34), same issue. A percentile bootstrap interval is **not required** to include the original point estimate. The systematically shifted estimates indicate potential estimator bias/skewness or instability; consequently these intervals should be labeled *uncalibrated exploratory percentile bootstrap intervals*, not used as standalone publication-confirmatory inference. **No new extraction or bootstrap rerun is mandated to close this descriptive experiment; do not change the method merely to force intervals to include point estimates.**
 2. **Null p-values are not final confirmatory tests:** refusal has nominal p<0.05 on 36/36 layers; honesty has p<0.05 on 31/36 (layers 2–6 do not). These are correlated across layers, are uncorrected for multiplicity, and the within-pair sign-flip/exchangeability assumptions are dubious when prompts and control texts are reused; avoid making formal universal statistical claims from these alone.
 3. **Shared harmless-control confound:** the existing refusal contrast uses exactly the same **50 distinct harmless prompts in all four domains**. This may inflate refusal similarity even under LODO, which removes the evaluated *direction* from the global average but does **not** remove shared control stimuli from other domains.
 4. **Dataset imbalance and framing:** Although results are balanced to 91 refusal and 59 honesty pairs per domain, the native domain pools are unequal. Truthfulness domain datasets contain varying positive/negative answer styles and formats. The initial refusal/honesty score difference may reflect task framing or stimulus composition in addition to genuine concept geometry.
@@ -73,4 +73,4 @@
 
 ## Decision
 
-**Experiment 01's planned all-layer geometry run is complete and its descriptive result is robust across the 36 measured layers.** The current dataset/statistical confounds mean the paper's broader *causal concept-universality interpretation* remains preliminary. The natural next step, once Experiment 01 is reviewed, is the planned controlled-dataset experiment and revised uncertainty analysis.
+**Decision: EXPERIMENT 01 CLOSED.** Its scoped deliverable—self-inclusive vs corrected LODO vs pairwise geometries, split-half reliability and diagnostic null/bootstrapped uncertainty on every transformer layer—is complete and numerically checked. The main contrast is descriptively consistent across all 36 layers. No demonstrated broken code warrants rerunning this experiment. The shared-control, contrast-design, inferential-calibration and causality issues are *limitations of what this experiment can establish*, not failures to finish it. They must remain explicit in the paper and be probed in subsequent, separately numbered experiments; do not call the current results causal or confirmatory.
