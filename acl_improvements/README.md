@@ -129,6 +129,27 @@ It is **not** the paper-final 36-layer run. Raw activation tensors and original
 PNG figures were not included in the GitHub archive; they remain with the
 original Kaggle ZIP and can be regenerated from the notebooks.
 
+## Immediate next step after Experiment 01: CPU dataset audit
+
+Before spending GPU time on a 36-layer rerun, audit the exact current
+contrast datasets for repeated/shared harmless controls, answer-length
+differences, and source/count imbalance:
+
+```bash
+python scripts/build_refusal_promptbased.py --max-per-domain 120
+python -m acl_improvements.dataset_audit
+```
+
+The command writes `acl_improvements/data_audit_results/dataset_audit.json`
+and `dataset_audit.csv` and prints a short per-domain report. **No GPU or
+model download is required.** This audit does not fix the datasets: its output
+guides how to build controlled contrast pairs before the final experiment.
+
+The geometry script also now records the bootstrap mean and estimated bias,
+and explicitly flags percentile intervals that exclude the point estimate.
+This is transparency/diagnostics, not a claim that a shifted percentile CI is
+incorrect or that it has been statistically repaired.
+
 ## Output convention
 
 ```text
