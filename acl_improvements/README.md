@@ -129,8 +129,7 @@ harmless controls, concept contrast construction, unreliable truthfulness
 directions, and shifted bootstrap percentile intervals still prevent strong
 universality or causal claims. The controlled-data follow-up is not yet done.
 
-The GitHub archive contains the six-decimal **72-row summary** and full
-methodological audit. The user's original ZIP (SHA-256:
+The GitHub archive contains the **byte-identical original full-precision 72-row CSV**, a rounded 72-row summary, and the methodological audit. The user's original ZIP (SHA-256:
 `98631bdea5ecf14b823f472a8a71d16adddeaeb7ba07f7f7389bdf7de8571acc`)
 contains the exact JSON, all 72 domain-pair matrices and original PNG plots;
 **these original binary/full-precision source files have not been committed**.
