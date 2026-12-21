@@ -12,7 +12,9 @@ This folder contains **new ACL validation experiments only**. The original
 `src/`, `notebooks/`, `paper/` and published reports are left untouched.
 Work on branch `acl-maintrack-experiments`; do not merge into `main` until reviewed.
 
-## Co-author handoff: what to run
+## Optional reproduction steps for Experiment 01 (already complete)
+
+**The complete 36-layer run and random-baseline addendum are already committed under [Experiment 01](experiments/01_LODO_Geometry__CrossDomain/). Do not rerun them to obtain the existing paper figures or results.** The following instructions are for independent reproduction only.
 
 **Environment:** Kaggle notebook with a GPU (T4/P100) for extraction, or a
 machine with Python + PyTorch. Geometry analysis itself is CPU-only.
