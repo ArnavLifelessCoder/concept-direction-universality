@@ -1,0 +1,53 @@
+name: ACL Experiment 02 CPU validation
+
+on:
+  push:
+    branches: [acl-maintrack-experiments]
+    paths:
+      - 'acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/**'
+      - '.github/workflows/acl-exp02-cpu-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-exp02:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Syntax check
+        run: python -m compileall -q acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/
+      - name: Synthetic unit tests (CPU only)
+        run: python acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/tests/test_exp02_controls.py
+      - name: Prepare from original repository datasets (CPU only)
+        run: python acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/exp02_controls.py
+      - name: Verify counts, strict holdouts, benign-control overlap
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/outputs/prepared/reports/qa_report.json")
+          r = json.loads(p.read_text())
+          assert r["paper_ready"] is False
+          assert set(r["domains"]) == {"refusal", "honesty"}
+          for concept, groups in r["domains"].items():
+              assert len(groups) == 4
+              for domain, counts in groups.items():
+                  assert counts["train"] == (70 if concept == "refusal" else 39), (concept, domain, counts)
+                  assert counts["eval"] == 20, (concept, domain, counts)
+          overlap = r["qa"]["control_cross_domain_overlaps"]
+          assert all(v == 0 for k, v in overlap.items() if k.startswith("disjoint:"))
+          print("CPU preflight OK: counts, disjointness and paper_ready=False")
+          PY
+      - name: Upload preparation QC for reviewers (not paper results)
+        uses: actions/upload-artifact@v4
+        with:
+          name: acl-exp02-cpu-preparation-qc
+          path: acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/outputs/prepared/reports/
+          retention-days: 7
