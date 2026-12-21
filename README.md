@@ -1,5 +1,12 @@
 # How Universal Are Concept Directions? A Controlled Stress-Test of Representation Engineering Under RLHF (Accepted at WiML @NeurIPS 2026
 
+## ACL experimental extensions — co-author quick access
+
+**[Open numbered experiments](acl_improvements/experiments/README.md)** | **[01_LODO_Geometry__CrossDomain — 36-layer corrected geometry + random baseline](acl_improvements/experiments/01_LODO_Geometry__CrossDomain/)** (complete).
+
+The Experiment 01 folder contains the original Kaggle output ZIPs, full numerical results, old-vs-LODO comparisons, both notebooks, and paper SVG figures plus a tested SVG/PDF/PNG exporter. This ACL branch keeps the original WiML work intact.
+
+
 ## Research Question
 
 Do "concept directions" (e.g., honesty, refusal) learned via representation engineering generalize uniformly across semantic domains, or do they fragment into domain-specific sub-directions, especially after RLHF alignment?
