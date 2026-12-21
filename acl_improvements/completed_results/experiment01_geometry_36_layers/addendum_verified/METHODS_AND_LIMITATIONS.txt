@@ -1,0 +1,22 @@
+Experiment 01 addendum (independent random-direction sanity check).
+Source: archived full-precision 36-layer Experiment 01 CSV (SHA256 aaf6ef1882409963d434e99b3813b6bb4fedcb0e831490e2a91868f4472ba53d).
+Dimensions: 4 domain directions per concept; hidden size 2048; layers 0-35.
+Reference: 10,000 independent draws of 4 isotropic Gaussian vectors,
+each normalized to unit length, seed 20261221. We use the same LODO
+cosine formula as for the observed domain directions.
+Random mean LODO: -0.00021.
+Random 95% interval for A SINGLE random 4-domain draw:
+[-0.03149, 0.03020].
+Mean observed LODO: refusal 0.8379,
+truthfulness 0.2256.
+N: refusal 91 balanced contrast pairs per domain; honesty 59 per domain.
+Both concepts have four domains.
+
+Interpretation: A high observed LODO relative to independent isotropic
+random directions shows that alignment is above this simple geometric
+reference. It does NOT rule out the shared harmless-control confound,
+answer-format confounds, noisy within-domain estimates, or dependence in
+the data. Monte Carlo tail frequencies are illustrative; they are NOT
+calibrated experimental p-values, multiplicity-adjusted significance tests,
+or tests of causal behavior. The previous label-swap null and bootstrap
+results remain unchanged. This addendum does not redo Experiment 01.
