@@ -1,0 +1,27 @@
+{
+  "random_lodo": {
+    "mean": -0.00020760997569818757,
+    "sd": 0.015671443157065246,
+    "q025": -0.031492289435118434,
+    "q975": 0.03019934892654419
+  },
+  "random_self_inclusive": {
+    "mean": 0.4998645585656166,
+    "sd": 0.006786008738491593,
+    "q025": 0.48636092320084573,
+    "q975": 0.5130842849612236
+  },
+  "random_pairwise": {
+    "mean": -0.00011917060093191196,
+    "sd": 0.00904502667140326,
+    "q025": -0.017937427619472146,
+    "q975": 0.01767400093376636
+  },
+  "n_draws": 10000,
+  "seed": 20261221,
+  "model": "qwen-2.5-3b-instruct",
+  "n_domains": 4,
+  "d_model": 2048,
+  "source_csv_sha256": "aaf6ef1882409963d434e99b3813b6bb4fedcb0e831490e2a91868f4472ba53d",
+  "random_null_type": "independent isotropic Gaussian vectors normalized to unit length"
+}
