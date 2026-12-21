@@ -106,7 +106,22 @@ def pair_bootstrap(differences, repeats=1000, seed=42):
         stats = direction_statistics(resampled)
         for key in samples:
             samples[key].append(stats[key])
-    return {key: _quantiles(vals) for key, vals in samples.items()}
+    # Nonlinear cosine statistics can show a downward bootstrap shift.
+    # Do not silently "fix" intervals to include the point estimate.
+    original = direction_statistics(differences)
+    out = {}
+    for key, values in samples.items():
+        interval = _quantiles(values)
+        boot_mean = float(np.mean(values))
+        point = float(original[key])
+        out[key] = {
+            **interval,
+            "point_estimate": point,
+            "bootstrap_mean": boot_mean,
+            "estimated_bootstrap_bias": boot_mean - point,
+            "point_inside_percentile_ci": interval["ci_low"] <= point <= interval["ci_high"],
+        }
+    return out
 
 
 def split_half_reliability(differences, repeats=200, seed=43):
