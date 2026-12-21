@@ -117,6 +117,18 @@ deliberately recomputes directions from raw activations.
 We will only add the next numbered notebook after checking the previous one's
 outputs. Existing numerical results are **not** silently changed by this folder.
 
+## Completed preliminary run: Experiment 01
+
+The first real Qwen 3B Instruct run (layers 5, 18, 30) has been numerically
+archived under
+[`preliminary_results/experiment01_qwen3b_3layers/`](preliminary_results/experiment01_qwen3b_3layers/).
+This contains the exact recorded six-row summary, a lossless compressed copy
+of the complete numerical JSON, and a methodological review.
+
+It is **not** the paper-final 36-layer run. Raw activation tensors and original
+PNG figures were not included in the GitHub archive; they remain with the
+original Kaggle ZIP and can be regenerated from the notebooks.
+
 ## Output convention
 
 ```text
