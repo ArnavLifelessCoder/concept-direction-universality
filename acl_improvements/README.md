@@ -108,7 +108,7 @@ deliberately recomputes directions from raw activations.
 
 | ID | Experiment | Status | Who runs it |
 |---|---|---|---|
-| 01 | Corrected geometry, baselines, confidence intervals | notebook + tests added; GPU run pending | co-author (CPU after cache) |
+| 01 | Corrected geometry, baselines, confidence intervals | **CLOSED: 36/36 layers audited, outputs archived** | co-author (completed) |
 | 02 | Strictly disjoint evaluation manifests + dataset controls | planned | team |
 | 03 | Truthfulness cross-domain causal steering | planned | co-author (GPU) |
 | 04 | Larger refusal steering sweep with paired uncertainty | planned | co-author (GPU) |
@@ -117,10 +117,10 @@ deliberately recomputes directions from raw activations.
 We will only add the next numbered notebook after checking the previous one's
 outputs. Existing numerical results are **not** silently changed by this folder.
 
-## Experiment 01 — complete 36-layer geometry run (21 Dec 2026)
+## Experiment 01 — CLOSED: complete 36-layer geometry run (21 Dec 2026)
 
-The full-layer run has now been numerically audited (72 rows; both concepts;
-layers 0–35; no missing values; complete JSON/CSV/matrix consistency). See the
+The full-layer run has been numerically audited (72 rows; both concepts;
+layers 0–35; no missing values; complete JSON/CSV/matrix consistency). **Experiment 01 is CLOSED within its descriptive scope.** No proven computational error warrants rerunning it. See the
 [36-layer review and all-layer metrics archive](completed_results/experiment01_geometry_36_layers/).
 
 **Result:** mean LODO 0.838 for refusal vs 0.226 for truthfulness, with
@@ -146,11 +146,11 @@ It is **not** the paper-final 36-layer run. Raw activation tensors and original
 PNG figures were not included in the GitHub archive; they remain with the
 original Kaggle ZIP and can be regenerated from the notebooks.
 
-## Immediate next step after Experiment 01: CPU dataset audit
+## Dataset audit (already completed; informs Experiment 02)
 
-Before spending GPU time on a 36-layer rerun, audit the exact current
-contrast datasets for repeated/shared harmless controls, answer-length
-differences, and source/count imbalance:
+After the preliminary run, a CPU-only audit checked the current contrast
+datasets for repeated/shared harmless controls, answer-length differences,
+and source/count imbalance:
 
 ```bash
 python scripts/build_refusal_promptbased.py --max-per-domain 120
@@ -159,8 +159,10 @@ python -m acl_improvements.dataset_audit
 
 The command writes `acl_improvements/data_audit_results/dataset_audit.json`
 and `dataset_audit.csv` and prints a short per-domain report. **No GPU or
-model download is required.** This audit does not fix the datasets: its output
-guides how to build controlled contrast pairs before the final experiment.
+model download is required.** This audit was already run: all four refusal
+domains reused exactly 50 harmless prompts, and truthfulness had unequal
+domain sizes. The dataset-controls question is a distinct follow-up; it does
+not reopen Experiment 01.
 
 The geometry script also now records the bootstrap mean and estimated bias,
 and explicitly flags percentile intervals that exclude the point estimate.
