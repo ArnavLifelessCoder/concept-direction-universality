@@ -1,5 +1,8 @@
 # Paper figures — Experiment 01
 
+**[Download all 3 original publication-ready figures in SVG, PDF, and PNG](Experiment01_Paper_Figures_SVG_PDF_PNG.zip)**. This exact 15-file bundle (including original addendum plots and source tables) was committed with Git blob SHA `ac6d7c2bd57f8d35526673fe1846a47af2e22aec`; SHA-256 `3b5b18c3754884bc8114aaa41b6a8ca0ec4bbb3624c61bf74220b3fce575acb8`.
+
+
 These are **publication-draft vector graphics** based on the archived full 36-layer geometry and the random-direction addendum.
 
 - [Refusal: layer-wise old / LODO / pairwise / random](fig_exp01_refusal_lodo_random.svg)
