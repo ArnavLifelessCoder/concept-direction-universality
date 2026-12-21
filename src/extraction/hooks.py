@@ -55,13 +55,31 @@ class ResidualStreamHook:
             Tensor of shape (batch_size, d_model) — one vector per example.
         """
         act = self.activations[layer]  # (batch, seq_len, d_model)
+        mask = None
+        if attention_mask is not None and self.token_position in ("last", "mean"):
+            # device_map="auto" may put different transformer layers on
+            # different GPUs. The original attention mask can remain on
+            # cuda:0 while this layer's activation tensor lives on cuda:1.
+            # All advanced indices MUST be on the activation's device.
+            mask = attention_mask.to(device=act.device, dtype=torch.bool)
+            if mask.shape != act.shape[:2]:
+                raise ValueError(
+                    f"Attention-mask shape {tuple(mask.shape)} does not match "
+                    f"activation shape {tuple(act.shape[:2])} at layer {layer}."
+                )
+            if not torch.all(mask.any(dim=1)):
+                raise ValueError("Attention mask contains a fully padded example.")
 
         if self.token_position == "last":
-            if attention_mask is not None:
-                # Find the last non-padding token for each example
-                seq_lengths = attention_mask.sum(dim=1) - 1  # (batch,)
+            if mask is not None:
+                # Find the actual last unmasked POSITION, which is correct for
+                # both right-padded and left-padded tokenization.
+                token_indices = torch.arange(
+                    act.size(1), device=act.device
+                ).unsqueeze(0).expand(act.size(0), -1)
+                last_indices = token_indices.masked_fill(~mask, -1).max(dim=1).values
                 batch_indices = torch.arange(act.size(0), device=act.device)
-                return act[batch_indices, seq_lengths]  # (batch, d_model)
+                return act[batch_indices, last_indices]  # (batch, d_model)
             else:
                 return act[:, -1, :]  # (batch, d_model)
 
@@ -69,10 +87,10 @@ class ResidualStreamHook:
             return act[:, 0, :]
 
         elif self.token_position == "mean":
-            if attention_mask is not None:
-                # Masked mean — exclude padding tokens
-                mask = attention_mask.unsqueeze(-1).float()  # (batch, seq, 1)
-                return (act * mask).sum(dim=1) / mask.sum(dim=1)
+            if mask is not None:
+                # Use the activation device AND dtype for safe masked pooling.
+                weights = mask.unsqueeze(-1).to(dtype=act.dtype)
+                return (act * weights).sum(dim=1) / weights.sum(dim=1)
             else:
                 return act.mean(dim=1)
 
