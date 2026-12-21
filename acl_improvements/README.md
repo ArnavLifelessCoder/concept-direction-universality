@@ -1,5 +1,13 @@
 # ACL Main-Track Improvements (separate from WiML experiments)
 
+## Experiments — start here (co-author navigation)
+
+| Folder | Very short description | Status |
+|---|---|---|
+| **[01_LODO_Geometry__CrossDomain](experiments/01_LODO_Geometry__CrossDomain/)** | **Old vs LODO vs random — 36 layers** | **Complete** |
+
+Open the numbered folder above for **both notebooks, the validated 72-layer-by-concept table, random baseline, sample counts, paper SVG figures, and verification notes**. This is the canonical entry point; older `completed_results/` and `notebooks/` paths remain available to avoid breaking previous links.
+
 This folder contains **new ACL validation experiments only**. The original
 `src/`, `notebooks/`, `paper/` and published reports are left untouched.
 Work on branch `acl-maintrack-experiments`; do not merge into `main` until reviewed.
