@@ -117,6 +117,24 @@ deliberately recomputes directions from raw activations.
 We will only add the next numbered notebook after checking the previous one's
 outputs. Existing numerical results are **not** silently changed by this folder.
 
+## Experiment 01 — complete 36-layer geometry run (21 Dec 2026)
+
+The full-layer run has now been numerically audited (72 rows; both concepts;
+layers 0–35; no missing values; complete JSON/CSV/matrix consistency). See the
+[36-layer review and all-layer metrics archive](completed_results/experiment01_geometry_36_layers/).
+
+**Result:** mean LODO 0.838 for refusal vs 0.226 for truthfulness, with
+refusal higher at all 36 measured layers. **Interpretation caveat:** shared
+harmless controls, concept contrast construction, unreliable truthfulness
+directions, and shifted bootstrap percentile intervals still prevent strong
+universality or causal claims. The controlled-data follow-up is not yet done.
+
+The GitHub archive contains the six-decimal **72-row summary** and full
+methodological audit. The user's original ZIP (SHA-256:
+`98631bdea5ecf14b823f472a8a71d16adddeaeb7ba07f7f7389bdf7de8571acc`)
+contains the exact JSON, all 72 domain-pair matrices and original PNG plots;
+**these original binary/full-precision source files have not been committed**.
+
 ## Completed preliminary run: Experiment 01
 
 The first real Qwen 3B Instruct run (layers 5, 18, 30) has been numerically
