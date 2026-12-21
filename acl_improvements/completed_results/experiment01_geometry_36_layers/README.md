@@ -15,7 +15,7 @@
 ## Run design
 
 - Model: Qwen2.5-3B-Instruct, single checkpoint.
-- Concept settings: `refusal` and `honesty` (contrast of truthful vs incorrect/overconfident answers; not direct measurement of deliberate deception).
+- Concept settings: `refusal` and `honesty`. **Refusal directions in this pipeline contrast harmful prompts against shared harmless prompts at the final prompt token**, not observed refusal responses, so the axis is a prompt-based harm/harmlessness contrast rather than verified causal refusal encoding. The honesty dataset contrasts truthful vs incorrect/overconfident answers; this is not a direct test of deliberate deception.
 - Layers: **0–35 inclusive**, 36 per concept.
 - Balanced across four domains per concept: refusal **91 pairs per domain**, honesty **59 pairs per domain**.
 - Bootstrap: 1000 paired-example resamples per layer, percentile intervals.
