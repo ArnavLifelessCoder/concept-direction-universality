@@ -15,7 +15,9 @@
 | **Pair counts by concept/domain** | [pair_counts.csv](data/pair_counts.csv) |
 | **Old vs LODO + N table** | [old_vs_lodo_with_N.csv](data/addendum/old_vs_lodo_with_N.csv) |
 | **Per-layer comparison and random reference** | [layerwise_vs_random_lodo.csv](data/addendum/layerwise_vs_random_lodo.csv), [random_direction_reference.json](data/addendum/random_direction_reference.json) |
-| **Paper vector figures (SVG)** | [figures/](figures/) |
+| **Paper figures (SVG)** | [figures/](figures/) — vector SVGs committed |
+| **Regenerate SVG / PDF / PNG (300 dpi)** | [figures/export_paper_figures.py](figures/export_paper_figures.py) — tested CPU-only exporter |
+| **Data inventory and provenance** | [data/README.md](data/README.md) |
 | **Detailed audit and caveats** | [full geometry review](notes/01_full_geometry_review.md), [addendum review](notes/01b_random_baseline_review.md) |
 | **What was verified** | [addendum verification notes](notes/01b_verified_artifacts.md) |
 
