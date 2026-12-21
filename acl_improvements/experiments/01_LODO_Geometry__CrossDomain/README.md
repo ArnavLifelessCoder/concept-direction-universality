@@ -15,7 +15,8 @@
 | **Pair counts by concept/domain** | [pair_counts.csv](data/pair_counts.csv) |
 | **Old vs LODO + N table** | [old_vs_lodo_with_N.csv](data/addendum/old_vs_lodo_with_N.csv) |
 | **Per-layer comparison and random reference** | [layerwise_vs_random_lodo.csv](data/addendum/layerwise_vs_random_lodo.csv), [random_direction_reference.json](data/addendum/random_direction_reference.json) |
-| **Paper figures (SVG)** | [figures/](figures/) — vector SVGs committed |
+| **Paper figures (all formats, original bundle)** | [Download SVG/PDF/PNG ZIP](figures/Experiment01_Paper_Figures_SVG_PDF_PNG.zip) — exact source bundle |
+| **Browsable paper SVGs** | [figures/](figures/) — 3 vector plots |
 | **Regenerate SVG / PDF / PNG (300 dpi)** | [figures/export_paper_figures.py](figures/export_paper_figures.py) — tested CPU-only exporter |
 | **Data inventory and provenance** | [data/README.md](data/README.md) |
 | **Detailed audit and caveats** | [full geometry review](notes/01_full_geometry_review.md), [addendum review](notes/01b_random_baseline_review.md) |
@@ -40,6 +41,6 @@ Independent isotropic random-direction LODO mean ≈ **−0.0002** (10,000 draws
 - [Truthfulness: old vs LODO vs random](figures/fig_exp01_honesty_lodo_random.svg) — scalable vector figure.
 - [One-figure summary: old vs LODO + N](figures/fig_exp01_summary_comparison.svg) — scalable vector figure.
 
-**Original numerical sources now available:** [Full 80-file Kaggle ZIP](data/source_archives/ACL_Experiment_01_Full_36_Layers.zip) (exact verified original), or the [compact 74-file numerical archive](data/full_geometry_results_and_72_matrices.tar.xz) (full JSON, 72 matrices, original CSV). The addendum CSV/JSON source data are also browsable in [data/addendum/](data/addendum/). Original Kaggle PNGs in the ZIP are different assets from the paper-facing SVGs in [figures/](figures/). The optional paper PDF and 300-dpi PNG exports are generated from the included data using the tested [figure exporter](figures/export_paper_figures.py).
+**Original numerical sources now available:** [Full 80-file Kaggle ZIP](data/source_archives/ACL_Experiment_01_Full_36_Layers.zip) (exact verified original), or the [compact 74-file numerical archive](data/full_geometry_results_and_72_matrices.tar.xz) (full JSON, 72 matrices, original CSV). The [original Kaggle addendum ZIP](data/source_archives/ACL_Experiment_01_Random_Baseline_Addendum.zip) and its extracted CSV/JSON source data in [data/addendum/](data/addendum/) are both committed. Original Kaggle PNGs in the ZIP are different assets from the paper-facing SVGs in [figures/](figures/). The optional paper PDF and 300-dpi PNG exports are generated from the included data using the tested [figure exporter](figures/export_paper_figures.py).
 
 **Historical compatibility:** Existing paths under \`acl_improvements/completed_results/\` and \`acl_improvements/notebooks/\` have intentionally been preserved; they point to the same numerical source outputs used here. The new \`experiments/01_LODO_Geometry__CrossDomain/\` is the **canonical co-author entry point**.
