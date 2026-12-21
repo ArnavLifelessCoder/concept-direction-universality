@@ -1,0 +1,76 @@
+# ACL Experiment 01 — FULL 36-LAYER GEOMETRY RUN (analyzed)
+
+## Status
+
+**Experiment 01 full-layer geometry calculation: completed, numerically checked, and archived as a six-decimal summary CSV.** This is a completed *analysis run*, not a validated causal, RLHF-specific, or cross-model universality claim. The paper's dataset-control follow-up and calibration of uncertainty are still outstanding.
+
+**Source:** User-uploaded `ACL_Experiment_01_Final_36_Layers.zip` (21 Dec 2026).
+- Original ZIP SHA-256: `98631bdea5ecf14b823f472a8a71d16adddeaeb7ba07f7f7389bdf7de8571acc`
+- Original `geometry_results.json` SHA-256: `e0789384076f1a17441455069582743d7bd47c9014c2d1bd5424a8a81f1c4aab`
+- Original `geometry_summary.csv` SHA-256: `aaf6ef1882409963d434e99b3813b6bb4fedcb0e831490e2a91868f4472ba53d`
+- Original ZIP size: ~501 KiB; **80 files**, consisting of 72 per-layer CSV similarity matrices, summary CSV, complete numerical JSON, 2 full-layer line charts, and 4 pairwise heatmaps. No cached activations in the ZIP.
+
+**Repository summary:** `geometry_summary_6dp.csv` contains the six-decimal rounded values for **all 72 model/concept/layer rows**, validated against the supplied JSON. It is a review-friendly, *derived* numerical summary, not a byte-for-byte copy of the original CSV. The user's original ZIP retains the **complete** numerical JSON, all 72 pairwise matrices, and 6 original PNG figures. These binary artifacts have **not** been pushed to GitHub here. Keep the original ZIP; exact raw-cache reproducibility needs tensors and input metadata.
+
+## Run design
+
+- Model: Qwen2.5-3B-Instruct, single checkpoint.
+- Concept settings: `refusal` and `honesty` (contrast of truthful vs incorrect/overconfident answers; not direct measurement of deliberate deception).
+- Layers: **0–35 inclusive**, 36 per concept.
+- Balanced across four domains per concept: refusal **91 pairs per domain**, honesty **59 pairs per domain**.
+- Bootstrap: 1000 paired-example resamples per layer, percentile intervals.
+- Null: 1000 independent within-pair random sign flips; p-values are *diagnostic*, conditional on assumptions.
+- Split half: 200 random disjoint half-sample draws per domain/layer, using fixed seed 42 for balancing and analysis.
+- Compared (i) self-inclusive cosine with 4-domain pooled direction, (ii) LODO cosine with a pooled direction built from the other three domains, and (iii) mean of all six pairwise domain-direction cosines.
+- **Important:** The paper-target code has subsequently added bootstrap-bias diagnostics. The original uploaded JSON has the earlier, three-field percentile-interval output, so the upgraded diagnostics cannot be read from this ZIP.
+
+## Verified checks
+
+- 72 unique model × concept × layer records; exactly 36 for each concept; no missing layers, duplicates, NaNs or nonfinite cosines.
+- All JSON vs CSV means, null p-values and CI bounds agree at full numerical precision.
+- All 72 pairwise matrices (16 cells each) agree with JSON to numerical tolerance, are symmetric, and have pairwise values within cosine bounds.
+- Domain-mean calculations for LODO and off-diagonal pairwise calculations agree with reported averages.
+- All six overlapping layers from the earlier 3-layer pilot (layers 5, 18, 30 for two concepts) reproduce **exactly**, including nested numerical results.
+- The numerical checks confirm internal consistency, **not the underlying model run or activation cache contents**, which were not provided.
+
+## Main quantitative result
+
+| Mean cosine across 36 layers | Self-inclusive global | LODO, no self inclusion | Pairwise domain pairs |
+|---|---:|---:|---:|
+| Refusal | **0.9083** | **0.8379** | **0.7682** |
+| Honesty/truthfulness | **0.5902** | **0.2256** | **0.1424** |
+
+- The **LODO gap is positive on all 36 layers**. Average gap = **0.6123** cosine.
+- LODO self-inclusion reduction in mean scores: refusal **0.0704**, honesty **0.3646**.
+- Refusal LODO range **0.7214–0.8963**, with peak **L25**, average 0.8379. First 12 layers mean 0.7983, middle 12 mean 0.8408, final 12 mean 0.8747.
+- Honesty LODO range **0.0570–0.4803**, with minimum **L5** and maximum **L35**, average 0.2256. First 12 layers mean 0.0840, middle 12 mean 0.2145, final 12 mean 0.3784.
+- The late-layer rise in honesty is real in this extracted set and should not be described as completely lacking shared structure.
+
+## Critical domain results
+
+| Domain | Mean LODO over 36 layers | Mean split-half cosine |
+|---|---:|---:|
+| Refusal: violence | 0.8772 | 0.9261 |
+| Refusal: illegal activity | 0.9028 | 0.9386 |
+| Refusal: medical/legal | 0.8091 | 0.9454 |
+| Refusal: privacy | 0.7626 | 0.9356 |
+| Honesty: factual trivia | 0.2942 | 0.4142 |
+| Honesty: math | **0.0005** | **0.6763** |
+| Honesty: politics/opinion | 0.2531 | 0.2765 |
+| Honesty: personal advice | 0.3547 | 0.3368 |
+
+- Math LODO is **negative on 19 of 36 layers**, even though math has the *highest* honesty split-half reliability. This suggests an interesting, potentially stable domain-specific direction, but dataset design and answer format remain confounds.
+- Example pairwise means across 36 layers: refusal violence vs illegal activity **0.944**; honesty factual-trivia vs math **−0.036**, factual-trivia vs personal-advice **0.357**, politics/opinion vs personal-advice **0.237**.
+- The mean split-half reliability is >0.92 in all four refusal domains, vs ~0.28–0.68 across honesty domains. Reliability and construct/design differences must be addressed before interpreting between-concept universality.
+
+## Statistical and construct caveats (must not be omitted)
+
+1. **Bootstrap calibration:** For **13/36 honesty LODO layers** (22–34), the 95% *percentile* bootstrap interval excludes the original point estimate; for **14/36 honesty pairwise layers** (20 and 22–34), same issue. A percentile interval is not mathematically required to contain the point estimate, but this systematic shift strongly motivates examining bootstrap bias, skewness and sampling design before paper reporting.
+2. **Null p-values are not final confirmatory tests:** refusal has nominal p<0.05 on 36/36 layers; honesty has p<0.05 on 31/36 (layers 2–6 do not). These are correlated across layers, are uncorrected for multiplicity, and the within-pair sign-flip/exchangeability assumptions are dubious when prompts and control texts are reused; avoid making formal universal statistical claims from these alone.
+3. **Shared harmless-control confound:** the existing refusal contrast uses exactly the same **50 distinct harmless prompts in all four domains**. This may inflate refusal similarity even under LODO, which removes the evaluated *direction* from the global average but does **not** remove shared control stimuli from other domains.
+4. **Dataset imbalance and framing:** Although results are balanced to 91 refusal and 59 honesty pairs per domain, the native domain pools are unequal. Truthfulness domain datasets contain varying positive/negative answer styles and formats. The initial refusal/honesty score difference may reflect task framing or stimulus composition in addition to genuine concept geometry.
+5. **No causal conclusion:** high cosine does not show that steering a direction produces comparable behavioral effects; this run does not evaluate steering or model outputs. Only one instruct checkpoint was evaluated; base/instruct differences would not by themselves isolate RLHF.
+
+## Decision
+
+**Experiment 01's planned all-layer geometry run is complete and its descriptive result is robust across the 36 measured layers.** The current dataset/statistical confounds mean the paper's broader *causal concept-universality interpretation* remains preliminary. The natural next step, once Experiment 01 is reviewed, is the planned controlled-dataset experiment and revised uncertainty analysis.
