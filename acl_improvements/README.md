@@ -5,6 +5,7 @@
 | Folder | Very short description | Status |
 |---|---|---|
 | **[01_LODO_Geometry__CrossDomain](experiments/01_LODO_Geometry__CrossDomain/)** | **Old vs LODO vs random — 36 layers** | **Complete** |
+| **[02_DatasetControls__DisjointHoldouts](experiments/02_DatasetControls__DisjointHoldouts/)** | **Shared controls vs disjoint + strict holdouts** | **Scaffold ready; not run** |
 
 Open the numbered folder above for **both notebooks, the validated 72-layer-by-concept table, random baseline, sample counts, paper SVG figures, and verification notes**. This is the canonical entry point; older `completed_results/` and `notebooks/` paths remain available to avoid breaking previous links.
 
@@ -119,7 +120,7 @@ deliberately recomputes directions from raw activations.
 | ID | Experiment | Status | Who runs it |
 |---|---|---|---|
 | 01 | Corrected geometry, baselines, confidence intervals | **CLOSED: 36/36 layers audited, outputs archived** | co-author (completed) |
-| 02 | Strictly disjoint evaluation manifests + dataset controls | planned | team |
+| 02 | Strictly disjoint evaluation manifests + dataset controls | **scaffold ready; CPU preparation run pending** | team |
 | 03 | Truthfulness cross-domain causal steering | planned | co-author (GPU) |
 | 04 | Larger refusal steering sweep with paired uncertainty | planned | co-author (GPU) |
 | 05 | Cross-family model validation | planned | co-author (GPU) |
