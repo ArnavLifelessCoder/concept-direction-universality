@@ -1,0 +1,27 @@
+{
+  "description": "Four independent isotropic random unit directions in dimension 2048; same LODO calculation as observed results. Descriptive geometric reference only.",
+  "model": "qwen-2.5-3b-instruct",
+  "n_domains": 4,
+  "d_model": 2048,
+  "n_draws": 10000,
+  "seed": 20261221,
+  "random_lodo": {
+    "mean": -0.00020760997539550773,
+    "sd": 0.015671443157028817,
+    "q025": -0.031492289435118434,
+    "q975": 0.03019934892654419
+  },
+  "random_self_inclusive": {
+    "mean": 0.49986455855965617,
+    "sd": 0.006786008735900471,
+    "q025": 0.48636092320084573,
+    "q975": 0.5130842849612236
+  },
+  "random_pairwise": {
+    "mean": -0.00011917060110871773,
+    "sd": 0.009045026671289058,
+    "q025": -0.017937427619472146,
+    "q975": 0.01767400093376636
+  },
+  "source_summary_sha256": "aaf6ef1882409963d434e99b3813b6bb4fedcb0e831490e2a91868f4472ba53d"
+}
