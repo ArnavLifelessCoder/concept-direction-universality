@@ -35,6 +35,24 @@ Only parameters to adjust in notebook 01:
 the repository. Existing `new_results_final/*.json` reports cannot replace
 the raw paired activations needed for split-half and label-swap tests.
 
+## Kaggle error: Could not resolve host github.com
+
+This means Kaggle cannot reach GitHub (typically **Internet is OFF**).
+In the Kaggle notebook, open **Settings -> Internet -> On**, restart the
+session, and rerun from the beginning. The repository URL is correct.
+
+If Internet access cannot be enabled, download the
+[`acl-maintrack-experiments` branch](https://github.com/ArnavLifelessCoder/concept-direction-universality/tree/acl-maintrack-experiments)
+on your computer, upload the **unzipped** repo folder as a Kaggle Dataset,
+and attach it via **Add Input**. Notebook 01 can detect an attached repo
+containing both `config.py` and `acl_improvements/geometry_calibration.py`.
+
+**Note:** offline repository access does not provide missing Hugging Face model
+weights. For offline extraction you must attach the model weights and provide
+the required Python packages separately; otherwise run with Internet enabled.
+You must reimport the notebook from GitHub to pick up changes made after
+you copied it into Kaggle (Kaggle copies do not update automatically).
+
 ## Why Experiment 01 exists
 
 Original paper: compare `cos(domain_direction, pooled_global_direction)` where
