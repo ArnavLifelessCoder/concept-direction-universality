@@ -134,6 +134,24 @@ The GitHub archive contains the **byte-identical original full-precision 72-row 
 contains the exact JSON, all 72 domain-pair matrices and original PNG plots;
 **these original binary/full-precision source files have not been committed**.
 
+## Experiment 01 — co-author addendum COMPLETE (random LODO baseline and comparison N)
+
+The [CPU-only 01b notebook](notebooks/01b_random_baseline_and_old_vs_lodo.ipynb)
+reproduces the independent isotropic random-direction sanity check and
+old/self-inclusive vs corrected LODO comparisons, with balanced N per domain.
+It only reads the existing verified 36-layer CSV and pair-count manifest.
+
+**This addendum has already been run independently on the uploaded full-layer
+archive**, and [its table, null-reference parameters, and methodological
+limitations](completed_results/experiment01_geometry_36_layers/ADDENDUM_RANDOM_BASELINE.md)
+have been archived. Random LODO reference mean ≈0 and 95% single-draw
+reference range ≈[-0.0315, 0.0302]; original self-inclusive random reference
+≈0.5, illustrating self-inclusion bias. The original experiment's model
+activations, bootstrap intervals, and sign-flip null are unchanged.
+
+**Experiment 01 stays CLOSED.** The 01b notebook may be rerun by co-authors
+for verification, but no GPU run or further requested action is needed.
+
 ## Completed preliminary run: Experiment 01
 
 The first real Qwen 3B Instruct run (layers 5, 18, 30) has been numerically
