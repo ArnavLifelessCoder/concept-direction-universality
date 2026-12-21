@@ -53,6 +53,33 @@ the required Python packages separately; otherwise run with Internet enabled.
 You must reimport the notebook from GitHub to pick up changes made after
 you copied it into Kaggle (Kaggle copies do not update automatically).
 
+## Qwen multi-GPU extraction error: indices on cuda:1
+
+If the notebook fails in `src/extraction/hooks.py` with
+`RuntimeError: indices should be either on cpu or on the same device as the indexed tensor`,
+it is a device-placement issue when Hugging Face `device_map="auto"` shards
+Qwen across GPUs. The **ACL branch now fixes this in the original hook** by
+moving the attention mask to each layer's activation device before indexing.
+
+In an already-cloned Kaggle session:
+
+```python
+import subprocess
+subprocess.run(
+    ["git", "-C", "/kaggle/working/concept-direction-universality",
+     "pull", "--ff-only", "origin", "acl-maintrack-experiments"],
+    check=True,
+)
+```
+
+Then **restart the Python kernel** (not a full session teardown) and rerun the
+notebook. Restarting is necessary because Python may still have the old
+`src.extraction.hooks` module loaded.
+
+The regression checks are in
+`acl_improvements/tests/test_multigpu_hooks.py`; they verify right- and
+left-padding, masked means, and CPU/GPU / dual-GPU mask-index alignment.
+
 ## Why Experiment 01 exists
 
 Original paper: compare `cos(domain_direction, pooled_global_direction)` where
