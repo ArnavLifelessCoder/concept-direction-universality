@@ -134,6 +134,18 @@ The GitHub archive contains the **byte-identical original full-precision 72-row 
 contains the exact JSON, all 72 domain-pair matrices and original PNG plots;
 **these original binary/full-precision source files have not been committed**.
 
+## Experiment 01 — fully archived, including user-run addendum and paper figures
+
+The user-uploaded final Kaggle addendum was independently checked (72 rows,
+10,000-draw seeded Monte Carlo reproduction, old-vs-LODO and N matches).
+See [verified Kaggle addendum + three vector paper figures](completed_results/experiment01_geometry_36_layers/addendum_verified/README.md).
+Original user-run PNGs are preserved in the uploaded ZIP; paper figures were
+also generated in SVG, PDF and 300-dpi PNG for reuse.
+
+**Status: CLOSED. No pending Experiment 01 analysis, figure, or rerun.**
+For future research experiments, always generate and archive figures alongside
+numeric results, preferably SVG/PDF plus high-resolution PNG.
+
 ## Experiment 01 — co-author addendum COMPLETE (random LODO baseline and comparison N)
 
 The [CPU-only 01b notebook](notebooks/01b_random_baseline_and_old_vs_lodo.ipynb)
