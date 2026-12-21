@@ -9,8 +9,10 @@
 | [addendum/random_direction_reference.json](addendum/random_direction_reference.json) | 10,000-draw isotropic Monte Carlo parameters and reference percentiles |
 | [addendum/METHODS_AND_LIMITATIONS.txt](addendum/METHODS_AND_LIMITATIONS.txt) | Text explanation from the original Kaggle addendum |
 
-**Original full 36-layer ZIP:** \`ACL_Experiment_01_Final_36_Layers.zip\` (SHA-256 \`98631bdea5ecf14b823f472a8a71d16adddeaeb7ba07f7f7389bdf7de8571acc\`), contains 72 individual pairwise matrix CSVs, full \`geometry_results.json\`, original graphs, and the table. Those files are **not yet all individually committed to GitHub**. Do not mistake this curated repository folder for the complete original raw-output ZIP.
+## Complete original source archives (committed and hash-verified)
 
-**Original Kaggle addendum ZIP:** \`ACL_Experiment_01_Random_Baseline_Addendum(1).zip\` (SHA-256 \`188c270dac8b4d16d61c8c573c7302984ccf01f16df452192c1eefaea7a5612e\`), contains two PNG graphs, the CSVs, reference JSON and a methods note. Values have been mirrored here as text, and paper-facing SVG figures are stored in \`../figures/\`.
+- [**Original Experiment 01 — 80-file Kaggle ZIP**](source_archives/ACL_Experiment_01_Full_36_Layers.zip): all 36 layers, both concepts, 72 pairwise matrices, full `geometry_results.json`, original `geometry_summary.csv`, and 6 original PNG figures. SHA-256: `98631bdea5ecf14b823f472a8a71d16adddeaeb7ba07f7f7389bdf7de8571acc`. Git blob: `4c3615a82d2b5851957e36f18cf097803420c716`.
+- [**Original random-baseline Kaggle addendum ZIP**](source_archives/ACL_Experiment_01_Random_Baseline_Addendum.zip): 2 original PNG graphs, 2 CSV tables, baseline JSON and methods note. SHA-256: `188c270dac8b4d16d61c8c573c7302984ccf01f16df452192c1eefaea7a5612e`. Git blob: `5845cd73111c509d3d27fe373a107c89c1fa4921`.
+- [**Compact 74-file numerical archive**](full_geometry_results_and_72_matrices.tar.xz): exact original `geometry_results.json`, all 72 matrix CSVs, and the summary CSV, without PNGs. SHA-256: `a3eae686d63e13fa4009ecef6c9828c9547aff8a8bacab8d0dc54c5624165ed1`. Extract using `tar -xJf full_geometry_results_and_72_matrices.tar.xz` in an empty folder.
 
-For fully independent verification or new scientific analyses, retain and share the source ZIPs and the activation caches; no paper claim should be based solely on this compressed repository overview.
+**Don't confuse contrast pairs with independent controls.** The refusal dataset repeats 50 harmless controls across all four domains. For truly independent analyses, access the original activation caches and experimental manifests as well.
