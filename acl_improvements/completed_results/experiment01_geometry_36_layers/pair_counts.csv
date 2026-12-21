@@ -1,0 +1,9 @@
+model,concept,domain,n_pairs_after_balancing
+qwen-2.5-3b-instruct,refusal,violence,91
+qwen-2.5-3b-instruct,refusal,illegal_activity,91
+qwen-2.5-3b-instruct,refusal,medical_legal,91
+qwen-2.5-3b-instruct,refusal,privacy,91
+qwen-2.5-3b-instruct,honesty,factual_trivia,59
+qwen-2.5-3b-instruct,honesty,math,59
+qwen-2.5-3b-instruct,honesty,politics_opinion,59
+qwen-2.5-3b-instruct,honesty,personal_advice,59
