@@ -10,7 +10,7 @@
 - Original `geometry_summary.csv` SHA-256: `aaf6ef1882409963d434e99b3813b6bb4fedcb0e831490e2a91868f4472ba53d`
 - Original ZIP size: ~501 KiB; **80 files**, consisting of 72 per-layer CSV similarity matrices, summary CSV, complete numerical JSON, 2 full-layer line charts, and 4 pairwise heatmaps. No cached activations in the ZIP.
 
-**Repository summary:** `geometry_summary_6dp.csv` contains the six-decimal rounded values for **all 72 model/concept/layer rows**, validated against the supplied JSON. It is a review-friendly, *derived* numerical summary, not a byte-for-byte copy of the original CSV. The user's original ZIP retains the **complete** numerical JSON, all 72 pairwise matrices, and 6 original PNG figures. These binary artifacts have **not** been pushed to GitHub here. Keep the original ZIP; exact raw-cache reproducibility needs tensors and input metadata.
+**Repository archive:** `geometry_summary.csv` is the **byte-for-byte exact, full-precision original** from the uploaded ZIP (Git blob SHA-1 `00f48f0fd2d317b0d25b3434f8b23bd296f0b1a9`, independently matched); `geometry_summary_6dp.csv` is a readable rounded overview. The user's original ZIP retains the **complete** numerical JSON, all 72 pairwise matrices and 6 original PNG figures; these additional source artifacts have **not** been pushed to GitHub here. Keep the original ZIP; exact raw-cache reproducibility needs tensors and input metadata.
 
 ## Run design
 
