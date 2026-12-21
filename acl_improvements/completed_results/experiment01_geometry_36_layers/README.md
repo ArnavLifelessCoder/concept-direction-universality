@@ -12,6 +12,28 @@
 
 **Repository archive:** `geometry_summary.csv` is the **byte-for-byte exact, full-precision original** from the uploaded ZIP (Git blob SHA-1 `00f48f0fd2d317b0d25b3434f8b23bd296f0b1a9`, independently matched); `geometry_summary_6dp.csv` is a readable rounded overview. The user's original ZIP retains the **complete** numerical JSON, all 72 pairwise matrices and 6 original PNG figures; these additional source artifacts have **not** been pushed to GitHub here. Keep the original ZIP; exact raw-cache reproducibility needs tensors and input metadata.
 
+## Final co-author addendum — verified from uploaded Kaggle ZIP
+
+**The user-run 01b Monte Carlo addendum has been inspected and archived.** All
+72 rows and balanced N values agree with Experiment 01's original full-precision
+CSV, the random-direction simulation has been independently reproduced, and
+the supplied two PNG figures have been inspected.
+
+See [verified addendum, full methods and figure links](addendum_verified/README.md).
+
+**Paper figures are now saved and versioned:** the GitHub archive includes
+three paper-friendly SVGs (refusal, truthfulness and original-vs-LODO summary),
+while the downloadable figures bundle includes both user-run PNGs and new
+PNG/SVG/PDF versions. Future experiments should similarly preserve their
+figures alongside numerical tables.
+
+Random-direction mean LODO = −0.0002076 (95% single-draw isotropic random
+reference range [−0.03149, 0.03020]); the self-inclusive random mean is
+≈0.49986, which illustrates the bias created by including a direction in
+its own pooled comparison. Random Monte Carlo frequencies are **not
+dataset-matched p-values**. No changes to the original experiment or
+bootstrap calculations were required.
+
 ## Run design
 
 - Model: Qwen2.5-3B-Instruct, single checkpoint.
