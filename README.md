@@ -4,7 +4,7 @@
 
 **[Open numbered experiments](acl_improvements/experiments/README.md)** | **[01_LODO_Geometry__CrossDomain — 36-layer corrected geometry + random baseline](acl_improvements/experiments/01_LODO_Geometry__CrossDomain/)** (complete).
 
-The Experiment 01 folder contains the original Kaggle output ZIPs, full numerical results, old-vs-LODO comparisons, both notebooks, and paper SVG figures plus a tested SVG/PDF/PNG exporter. This ACL branch keeps the original WiML work intact.
+The Experiment 01 folder contains the original Kaggle output ZIPs, full numerical results, old-vs-LODO comparisons, both notebooks, and an exact SVG/PDF/PNG paper-figure bundle plus a tested exporter. This ACL branch keeps the original WiML work intact.
 
 
 ## Research Question
