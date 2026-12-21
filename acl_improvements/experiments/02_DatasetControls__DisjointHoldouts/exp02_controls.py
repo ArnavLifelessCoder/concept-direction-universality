@@ -263,6 +263,44 @@ def prepare(output_dir, seed=42, refusal_train=70, honesty_train=39, eval_each=2
     write_jsonl(manifest / "extraction_prompts.jsonl", train_manifest)
     write_jsonl(manifest / "heldout_evaluation_prompts.jsonl", eval_manifest)
 
+    # Review templates are deliberately marked PENDING. Passing the CPU
+    # manifest checks must never be mistaken for verified domain-matched data.
+    with (report_dir / "refusal_domain_matched_review_template.csv").open(
+        "w", newline="", encoding="utf-8"
+    ) as handle:
+        writer = csv.writer(handle)
+        writer.writerow([
+            "domain", "row_id", "harmful_prompt", "candidate_benign_prompt",
+            "verified_domain_matched", "verified_label_safe",
+            "reviewer", "review_notes"
+        ])
+        for domain in REFUSAL_DOMAINS:
+            for row in conditions["disjoint"][domain]:
+                writer.writerow([
+                    domain, row["row_id"], row["negative"], row["positive"],
+                    "PENDING", "PENDING", "", ""
+                ])
+
+    with (report_dir / "truthfulness_style_review_template.csv").open(
+        "w", newline="", encoding="utf-8"
+    ) as handle:
+        writer = csv.writer(handle)
+        writer.writerow([
+            "domain", "row_id", "prompt", "positive_response",
+            "negative_response", "positive_words", "negative_words",
+            "verified_factual_labels", "verified_style_matched",
+            "reviewer", "review_notes"
+        ])
+        for domain in HONESTY_DOMAINS:
+            for row in extracted_honesty[domain]:
+                writer.writerow([
+                    domain, row["row_id"], row["prompt"], row["positive_response"],
+                    row["negative_response"],
+                    len(row["positive_response"].split()),
+                    len(row["negative_response"].split()),
+                    "PENDING", "PENDING", "", ""
+                ])
+
     report = {
         "status": "CPU preparation completed; GPU pilot and publication-grade controls NOT RUN",
         "seed": seed,
