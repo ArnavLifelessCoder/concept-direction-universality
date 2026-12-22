@@ -566,3 +566,70 @@ class TestSweepAggregation:
                                 "condition": "own", "effect": -0.3}])
         assert agg[1]["own"][2.0]["sem"] == 0.0
         assert agg[1]["own"][2.0]["n"] == 1
+
+
+# ============================================================
+# Reliability verdict (reconciliation with the co-author's Experiment 01)
+# ============================================================
+
+class TestReliabilityVerdict:
+    """The gate that keeps an unmeasured layer from being called fragmented."""
+
+    def test_unreliable_layer_is_unmeasured_not_divergent(self):
+        """The error this module exists to prevent."""
+        from src.analysis.reliability_verdict import classify, UNMEASURED
+        # Cross-domain near zero, but the direction was never measurable.
+        assert classify(within=0.05, cross=0.01, floor=0.2) == UNMEASURED
+
+    def test_reliable_layer_with_near_zero_cross_is_divergent(self):
+        """Honesty's early layers: measurable, yet domains share almost nothing."""
+        from src.analysis.reliability_verdict import classify, DIVERGENT
+        assert classify(within=0.336, cross=0.023, floor=0.2) == DIVERGENT
+
+    def test_high_reliability_and_high_cross_is_shared(self):
+        """Refusal's late layers."""
+        from src.analysis.reliability_verdict import classify, SHARED
+        assert classify(within=0.970, cross=0.846, floor=0.2) == SHARED
+
+    def test_intermediate_case_is_partial(self):
+        from src.analysis.reliability_verdict import classify, PARTIAL
+        assert classify(within=0.541, cross=0.263, floor=0.2) == PARTIAL
+
+    def test_reliability_is_checked_before_divergence(self):
+        """Ordering matters: a ratio alone would mislabel an unmeasured layer."""
+        from src.analysis.reliability_verdict import classify, UNMEASURED
+        # ratio 0.1 would read as "divergent" if reliability were ignored
+        assert classify(within=0.10, cross=0.01, floor=0.2) == UNMEASURED
+
+    def test_nan_inputs_are_unmeasured(self):
+        from src.analysis.reliability_verdict import classify, UNMEASURED
+        assert classify(within=float("nan"), cross=0.5, floor=0.2) == UNMEASURED
+        assert classify(within=0.9, cross=float("nan"), floor=0.2) == UNMEASURED
+
+    def test_summarize_groups_by_concept_and_sorts_by_layer(self):
+        from src.analysis.reliability_verdict import summarize
+        data = [
+            {"concept": "honesty", "layer": 5, "mean_pairwise": 0.02,
+             "mean_lodo": 0.06, "mean_self_inclusive": 0.51,
+             "split_half_reliability": {"a": {"mean": 0.30}, "b": {"mean": 0.37}}},
+            {"concept": "honesty", "layer": 1, "mean_pairwise": 0.03,
+             "mean_lodo": 0.07, "mean_self_inclusive": 0.52,
+             "split_half_reliability": {"a": {"mean": 0.31}}},
+            {"concept": "refusal", "layer": 5, "mean_pairwise": 0.80,
+             "mean_lodo": 0.85, "mean_self_inclusive": 0.90,
+             "split_half_reliability": {"a": {"mean": 0.95}}},
+        ]
+        table = summarize(data)
+        assert sorted(table) == ["honesty", "refusal"]
+        assert [r["layer"] for r in table["honesty"]] == [1, 5]
+        # within = mean over domains
+        assert table["honesty"][1]["within"] == pytest.approx(0.335)
+
+    def test_summarize_can_judge_lodo_instead_of_pairwise(self):
+        from src.analysis.reliability_verdict import summarize
+        data = [{"concept": "c", "layer": 0, "mean_pairwise": 0.02,
+                 "mean_lodo": 0.50, "mean_self_inclusive": 0.7,
+                 "split_half_reliability": {"a": {"mean": 0.8}}}]
+        by_pair = summarize(data, cross_key="mean_pairwise")["c"][0]
+        by_lodo = summarize(data, cross_key="mean_lodo")["c"][0]
+        assert by_pair["verdict"] != by_lodo["verdict"]

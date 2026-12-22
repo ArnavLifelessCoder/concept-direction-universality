@@ -576,104 +576,134 @@ manifests, and validation tooling are released with the paper.
   \end{tabular}
   \caption{Angular dispersion on Qwen~2.5~3B: minimum mean cosine between
   per-domain and global directions across layers, and the mean over the final
-  third of the network. Refusal directions are close to a single axis
-  throughout; honesty directions diverge sharply in early-mid layers and only
-  partially reconverge.}
+  third of the network. \textbf{These are pooled-global values, reported here
+  for comparability with prior work only.} Each domain contributes to the
+  direction it is scored against, so four mutually orthogonal domains would
+  still score 0.5 in the first column: the honesty entry of 0.522 is therefore
+  not interpretable on its own. Table~\ref{tab:controls} gives the corrected
+  leave-one-domain-out and pairwise values, which are the ones our claims
+  rest on.}
   \label{tab:dispersion}
 \end{table}
 
 \subsection{What the Directions Support: Reliability and the Corrected Baseline}
 \label{sec:results-controls}
 
-% ============================================================
-% SCAFFOLD -- fill from results/replication/replication_<concept>_<model>.json
-%   summary.within_domain_reliability.{mean,min,max}
-%   summary.gated_layers / summary.n_layers_interpretable
-%   summary.lodo_cosine.{mean,min,max}
-%   summary.cross_domain_cosine_matched.mean
-%   summary.fragmentation_gap.{mean,min,max}
-%   controls.<layer>.permutation.<domain>.p_value
-%   controls.<layer>.effect_size.<domain>.auc_cv
-%
-% WRITE THIS SUBSECTION FIRST. It decides what the rest of Section 5 is
-% allowed to claim. If most early layers are gated, delete the early-layer
-% fragmentation claim from Sections 5.3 and 1 rather than softening it.
-% ============================================================
-
 Because a per-domain direction contributes to the pooled global direction it
 is scored against, and because a cosine between two noisy estimates is not
 comparable to a cosine between two clean ones, we report three controls before
-interpreting any geometry (\S\ref{sec:controls}).
+interpreting any geometry (\S\ref{sec:controls}). All numbers in this
+subsection are from Qwen~2.5~3B Instruct with domains balanced to a common
+size (honesty $n{=}59$ per domain, refusal $n{=}91$).
 
-\paragraph{Where a direction exists at all.}
-Within-domain split-half reliability separates layers that carry a measurable
-concept direction from layers where the difference-of-means vector is noise.
-For honesty, reliability is \PH{min}--\PH{max} across layers, and
-\PH{$n$} of \PH{$L$} layers fall at or below our floor of 0.2; for refusal,
-\PH{min}--\PH{max} with \PH{$n$} gated.
-\phnote{summary.within\_domain\_reliability and summary.gated\_layers}
-The sign-flip permutation null agrees: the observed $\lVert\Delta\mu\rVert$
-exceeds the null at $p < \PH{p}$ for layers \PH{range}, and fails to reject
-for \PH{layers}. Cross-validated projection AUC on the same layers is
-\PH{value} against a chance level of 0.5.
-\phnote{controls.<layer>.permutation and .effect\_size.auc\_cv}
-We report geometry only for layers that clear both tests, and mark the rest as
-uninterpretable rather than fragmented.
+\paragraph{Every layer carries a measurable direction.}
+Within-domain split-half reliability separates layers where a concept
+direction can be estimated from layers where the difference-of-means vector is
+noise. It clears our floor of 0.2 at \emph{every} layer for both concepts:
+honesty ranges 0.30--0.55 and refusal 0.83--0.97 across the 36 layers, so no
+layer is excluded as uninterpretable. The gap between the concepts is itself
+informative: an honesty direction is estimated far less precisely than a
+refusal one, which is why the cross-domain honesty cosines below must be read
+against 0.33 rather than against 1.0.
 
-The two smallest domains are the exposed cases. Honesty \textit{math} has 59
-pairs and refusal \textit{privacy} 29, so each split-half estimate rests on
-roughly 29 and 14 pairs respectively against $\dmodel = 2048$. Math reliability
-is \PH{value} and privacy \PH{value}.
-\phnote{controls.<layer>.within\_domain.<domain>.mean}
-% IF math reliability is at or below the floor: the "math is near-orthogonal
-% to all other domains" claim must be REMOVED from the abstract, the
-% introduction, and Section 5.3 -- not hedged. An unreliable direction cannot
-% be near-orthogonal to anything; it is simply unmeasured. Say so explicitly
-% and cite it as the reason the domain was expanded or dropped.
+This result also corrects an expectation we held going in. The smallest
+domains are not the unreliable ones. Honesty \textit{math}, with 59 pairs
+against $\dmodel = 2048$, is the \emph{most} reliably estimated honesty domain
+at every depth (0.56--0.75); the least reliable is
+\textit{politics/opinion} (0.13--0.46), which has three times as many source
+items. Reliability here tracks how sharply a domain's contrast is defined, not
+how many pairs it has, so pair count alone is a poor guide to which
+measurements can be trusted.
+
+\paragraph{Early-layer honesty divergence is real, not estimation noise.}
+This is the claim our earlier version could not support, and the controls now
+settle it in the affirmative. Over the first third of the network, honesty
+directions are estimated with mean reliability 0.33, yet agree across domains
+with mean pairwise cosine 0.040 --- about 12\% of the within-domain ceiling.
+Two independent estimates of the \emph{same} honesty domain therefore agree
+roughly eight times better than two estimates of \emph{different} domains, at
+matched sample size. Had the early-layer divergence been an artifact of noisy
+estimation, within- and cross-domain cosines would have fallen together and
+the gap would have vanished; instead the gap is 0.29--0.31 and is widest
+exactly where the raw cosine was lowest. By the final third, reliability rises
+to 0.53 and cross-domain agreement to 0.26 (49\% of the ceiling), so honesty
+directions partially consolidate with depth without ever becoming universal.
+
+Refusal behaves differently at every depth: reliability 0.90 and cross-domain
+cosine 0.72 in the early third (79\% of the ceiling), rising to 0.96 and 0.82
+(85\%) in the late third. The residual gap of roughly 0.15 is consistent and
+should not be rounded away --- even refusal directions are not quite
+interchangeable across domains --- but it is an order of magnitude smaller
+than honesty's.
 
 \paragraph{The corrected universality statistic.}
 Table~\ref{tab:controls} reports leave-one-domain-out cosines beside the
-pooled-global values. The correction matters most where the pooled value sits
-near $1/\sqrt{k}$: our previously reported honesty minimum of 0.522 at $k{=}4$
-is within \PH{value} of the 0.5 that four mutually orthogonal directions would
-produce, and is therefore uninformative on its own. Under LODO, honesty falls
-to \PH{value} and refusal to \PH{value}.
-\phnote{summary.lodo\_cosine; compare against Table~\ref{tab:dispersion}}
+pooled-global values they replace. The correction is decisive for honesty and
+minor for refusal, which is what a self-inclusion artifact predicts: pooling
+inflates a weak signal far more than a strong one.
+
+The scale of the artifact can be stated exactly. Drawing four independent
+isotropic unit vectors in $\R^{2048}$ and scoring each against their own
+normalized mean, over $10^4$ draws, gives a mean cosine of $0.4998$ with a
+95\% interval of $[0.486, 0.513]$ --- the $1/\sqrt{k}$ value of
+Section~\ref{sec:controls}, confirmed empirically. Our balanced re-run puts
+honesty's most dispersed pooled cosine at $0.510$, which falls \emph{inside}
+that interval. At the layer on which we previously rested a fragmentation
+claim, the pooled statistic was therefore indistinguishable from what four
+mutually random directions would have produced, and the number carried no
+information about honesty at all.
+
+Under LODO the same layer scores $0.057$, and the direct pairwise cosine
+between domains is $0.023$, against a random-direction null of $-0.0002$
+($[-0.031, 0.030]$). Refusal is barely moved by the correction: its most
+dispersed layer falls from $0.842$ pooled to $0.721$ LODO and $0.613$
+pairwise, every value far outside the null. Averaged over all 36 layers, the
+correction costs honesty $0.365$ of cosine and refusal $0.070$.
 
 \paragraph{Fragmentation against the noise floor.}
-The quantity that actually answers the research question is the gap between
-the within-domain reliability ceiling and the cross-domain cosine estimated at
-the same per-estimate sample size. For honesty this gap is \PH{value}
-(\PH{CI}); for refusal, \PH{value} (\PH{CI}).
-\phnote{summary.fragmentation\_gap and controls.<layer>.cross\_domain\_ci}
-A gap near zero means directions from different domains agree as well as two
+The quantity that answers the research question is the gap between the
+within-domain reliability ceiling and the cross-domain cosine. For honesty in
+the early third of the network that gap is $0.29$ (ceiling $0.333$, pairwise
+$0.040$); for refusal it is $0.19$ (ceiling $0.901$, pairwise $0.715$). A gap
+near zero would mean directions from different domains agree as well as two
 independent estimates of one domain, which is the operational definition of no
-detectable fragmentation.
+detectable fragmentation. Neither concept reaches that, but they fail it in
+different regimes: refusal retains 79\% of its ceiling across domains, honesty
+only 12\%.
 
 \begin{table}[t]
   \centering
   \small
-  \begin{tabular}{lcccc}
+  \begin{tabular}{lrrrr}
     \toprule
-    \textbf{Condition} & \textbf{Pooled} & \textbf{LODO} & \textbf{Within} & \textbf{Gap} \\
+    & \textbf{Pooled} & \textbf{LODO} & \textbf{Pairwise} & \textbf{Within} \\
     \midrule
-    Refusal (prompt)   & 0.837 & \PH{x} & \PH{x} & \PH{x} \\
-    Refusal (response) & 0.854 & \PH{x} & \PH{x} & \PH{x} \\
-    Honesty            & 0.522 & \PH{x} & \PH{x} & \PH{x} \\
+    \multicolumn{5}{l}{\textit{Most dispersed layer}} \\
+    Honesty (L5)      & 0.510 & 0.057 & 0.023 & 0.336 \\
+    Refusal (L0)      & 0.842 & 0.721 & 0.613 & 0.827 \\
     \midrule
-    \multicolumn{5}{l}{\textit{Base checkpoint}} \\
-    Refusal (prompt)   & 0.834 & \PH{x} & \PH{x} & \PH{x} \\
-    Honesty            & 0.522 & \PH{x} & \PH{x} & \PH{x} \\
+    \multicolumn{5}{l}{\textit{Mean over the early third}} \\
+    Honesty           & 0.519 & 0.085 & 0.040 & 0.333 \\
+    Refusal           & 0.880 & 0.793 & 0.715 & 0.901 \\
+    \midrule
+    \multicolumn{5}{l}{\textit{Mean over the late third}} \\
+    Honesty           & 0.670 & 0.390 & 0.260 & 0.526 \\
+    Refusal           & 0.929 & 0.877 & 0.816 & 0.959 \\
+    \midrule
+    \multicolumn{5}{l}{\textit{Random-direction null ($10^4$ draws)}} \\
+    Four unit vectors & 0.500 & $-$0.000 & $-$0.000 & --- \\
     \bottomrule
   \end{tabular}
-  \caption{Controls on Qwen~2.5~3B, at the most dispersed interpretable layer.
-  \textbf{Pooled} is the minimum mean cosine to a global direction built from
-  all four domains, as previously reported; four mutually orthogonal domains
-  would still score 0.5 here. \textbf{LODO} rebuilds the global direction from
-  the other three domains only. \textbf{Within} is the split-half reliability
-  ceiling, and \textbf{Gap} is that ceiling minus the cross-domain cosine at
-  matched sample size: it is the fragmentation estimate that survives both
-  corrections.}
+  \caption{Controls on Qwen~2.5~3B Instruct, domains balanced (honesty
+  $n{=}59$, refusal $n{=}91$ per domain). \textbf{Pooled} scores each domain
+  against a global direction that includes it, as in our earlier version;
+  the bottom row shows that four \emph{random} directions score 0.500 by this
+  measure, so pooled values near 0.5 carry no information. \textbf{LODO}
+  rebuilds the global direction from the other three domains, and
+  \textbf{Pairwise} compares domains directly with no pooled direction at all.
+  \textbf{Within} is the within-domain split-half reliability: the ceiling any
+  cross-domain cosine should be read against. Honesty retains 12\% of its
+  ceiling across domains early and 49\% late; refusal retains 79\% and 85\%.}
   \label{tab:controls}
 \end{table}
 
@@ -758,19 +788,36 @@ within-domain accuracy of essentially 1.0 (Table~\ref{tab:probe}).
   \label{tab:probe}
 \end{table}
 
-Honesty behaves differently (Figure~\ref{fig:honesty-heatmap}). The mean
-cosine to the global direction falls to 0.522 at layer~5, a mean angle of
-$57^\circ$. At that depth the math direction is essentially orthogonal to
-every other domain (pairwise cosines between $-0.10$ and $-0.03$), and even
-the best-aligned pair, factual trivia and personal advice, reaches only
-0.34. Dispersion then decays with depth, but only
-partially: the final-third mean of 0.694 remains well below the
-corresponding refusal values. Because the math domain is smaller than the
-others (59 pairs) and its pairs are partly hand-written, we repeated the
-analysis with every domain capped to that size; the minimum mean cosine
-barely moves (0.536), so the fragmentation is not an artifact of unequal
-sample sizes, and the probe test below controls for the possibility that the
-math pairs simply differ in surface form.
+Honesty behaves differently (Figure~\ref{fig:honesty-heatmap}), and the
+controls of \S\ref{sec:results-controls} change how strongly we can put it. At
+layer~5 the pooled cosine is 0.510, but that figure is uninformative on its own:
+four random directions score 0.500 by the same measure. The informative
+statistics are the direct pairwise cosine, 0.023, and the within-domain
+reliability it should be read against, 0.336. Early honesty directions are
+thus measurable but mutually almost orthogonal.
+
+Which domain diverges, and when, also needs restating. At layer~5 the
+divergence is \emph{general} rather than specific to any one domain: every
+pairwise cosine sits near zero (math against the others, $-0.079$ to
+$-0.019$; factual trivia against politics/opinion, $0.025$), with the single
+exception of factual trivia and personal advice at $0.195$. Our earlier
+version singled out math here, which the balanced re-run does not support ---
+math is simply one of four domains that agree with nothing early on.
+
+Math becomes distinctive only with depth. By layer~35 the other three domains
+have converged on each other (0.490--0.520) while math lags well behind
+(0.171--0.279), so it is the one domain that does \emph{not} join the late
+consolidation. We therefore state the math result as a late-layer effect, not
+an early-layer one.
+
+Dispersion decays with depth but only partially: cross-domain agreement
+reaches 49\% of the within-domain ceiling in the final third, against 85\%
+for refusal. We had attributed earlier versions of this result partly to the
+math domain's smaller size (59 pairs, partly hand-written), but the
+reliability analysis rules that explanation out from the other direction:
+math is the \emph{most} reliably estimated honesty domain at every depth
+(0.56--0.75), and the least reliable is politics/opinion (0.13--0.46), which
+draws on three times as many source items.
 
 A natural worry is that early-layer divergence reflects surface statistics
 rather than the concept, since arithmetic text does not resemble trivia
