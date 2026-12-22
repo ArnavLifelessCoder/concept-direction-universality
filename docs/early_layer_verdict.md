@@ -99,12 +99,23 @@ stated as a late-layer effect.
   `qwen-2.5-3b-instruct` only. The Base checkpoint, the response-based refusal
   operationalization, and the scale/family sweep are unrun, so the
   base-vs-instruct and replication sections still hold placeholders.
-- **The padding bug.** `src/extraction/hooks.py` previously used
-  `attention_mask.sum(dim=1) - 1` for last-token selection, correct only under
-  right-padding; `padding_side` is set nowhere, so it inherited each
-  tokenizer's default. Experiment 01 ran after the fix. Whether the *accepted
-  WiML results* were affected depends on which padding Qwen's tokenizer
-  defaulted to, and has not been checked.
+- **The padding bug — checked, and the accepted results are clean.**
+  `src/extraction/hooks.py` previously used `attention_mask.sum(dim=1) - 1`
+  for last-token selection, which is correct only under right-padding, and
+  `padding_side` is set nowhere in this repo, so it inherited each tokenizer's
+  default. Loading the tokenizers and reproducing the pipeline's exact
+  `tokenizer(..., padding=True)` call confirms **`Qwen/Qwen2.5-3B-Instruct`
+  and `Qwen/Qwen2.5-3B` both default to `padding_side="right"`**, and the old
+  index selects the correct final token for padded examples. The accepted WiML
+  results, which are Qwen-only, are therefore unaffected; the fix prevents a
+  latent failure rather than correcting a past one. Note also that
+  `token_position` is `"last"` throughout, so the masked-mean branch never ran.
+
+  Two caveats. `google/gemma-2-2b-it` is a gated repository and could not be
+  loaded here, so the Gemma pilot (§5.5, the non-replication) is unverified;
+  it needs an `HF_TOKEN` to check. And the multi-GPU half of the same fix
+  addressed a crash, not silent corruption, so it cannot have quietly altered
+  any number.
 - **Rank-2 subspace.** `src/analysis/subspace.py` is tested but unrun on real
   activations; it would say whether honesty's late-layer partial consolidation
   is a shared plane (Bürger et al.) rather than a shared axis.
