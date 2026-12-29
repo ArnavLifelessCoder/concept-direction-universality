@@ -1,12 +1,24 @@
 # Experiment 02 — Dataset controls + strictly disjoint holdouts
 
-**Status: SCAFFOLDED — CPU preparation ready; no real Experiment 02 run completed.**
+**Status: Stage 02a CPU preparation COMPLETE (29 Dec 2026), independently audited; Stage 02b GPU extraction NOT RUN.**
+
+## Validated Kaggle outputs — co-author start here
+
+- **[Independent archive audit and scientific limitations](results/2026-12-29_cpu_preparation/AUDIT.md)** — 151/151 checks of the original uploaded ZIP passed.
+- **[Reproduced preparation ZIP](results/2026-12-29_cpu_preparation/Experiment02a_Preparation_REPRODUCED.zip)** — complete 32-file reconstruction from the same notebook and source data, not the user's byte-identical uploaded ZIP.
+- **[Exact original user-uploaded SHA-256 and 18 matching core file hashes](results/2026-12-29_cpu_preparation/SOURCE_OUTPUT_CORE_SHA256.json)** — all 18 core numerical datasets/manifests/QA files agree byte-for-byte.
+- **[QA report](results/2026-12-29_cpu_preparation/reports/qa_report.json)** and **[extraction](results/2026-12-29_cpu_preparation/manifests/extraction_prompts.jsonl) / [evaluation](results/2026-12-29_cpu_preparation/manifests/heldout_evaluation_prompts.jsonl) manifests**.
+- **[Four figures in SVG/PDF/PNG](results/2026-12-29_cpu_preparation/figures/)**, **[shared](results/2026-12-29_cpu_preparation/conditions/shared/refusal/) / [disjoint](results/2026-12-29_cpu_preparation/conditions/disjoint/refusal/) refusal conditions**, and **[truthfulness extraction](results/2026-12-29_cpu_preparation/conditions/honesty_extraction/honesty/)**.
+- Original user-uploaded ZIP SHA-256: 1dd29475af8ffd3b0e3328eb52e46f8fa837a3a251bba0f38928e1bf1e445b6d. The GitHub ZIP is regenerated; exact original ZIP binary is not represented as committed.
+
+**Validated counts:** refusal 4 × (70 extraction + 20 eval); truthfulness 4 × (39 extraction + 20 eval); zero extraction-vs-evaluation prompt overlap and zero disjoint benign-control overlap across domains. **Important:** shared condition has 43 unique benign controls/domain; disjoint has just 13/13/12/12, so this pilot is not a clean causal test of sharedness.
+
 
 **Question:** Does refusal still look unusually cross-domain aligned once we remove the *identical* harmless control texts shared across domains? Can we establish leakage-free held-out evaluation prompts for both concepts?
 
 This is the canonical co-author entry point. **Experiment 01 stays complete and unchanged.**
 
-## Tomorrow — one notebook to run
+## Optional Kaggle CPU reproduction (02a already completed)
 
 **[02a_prepare_controls_and_holdouts.ipynb](notebooks/02a_prepare_controls_and_holdouts.ipynb)**
 
@@ -14,7 +26,7 @@ This is the canonical co-author entry point. **Experiment 01 stays complete and 
 2. Click **Run All**. It first tests the preparation code on small synthetic examples.
 3. Expect four refusal domains with **70 extraction + 20 held-out** prompts each, and four truthfulness domains with **39 extraction + 20 held-out** prompts each.
 4. Confirm all **disjoint** benign-control overlap counts between refusal domains are **0**.
-5. Download **ACL_Experiment_02_Preparation_Manifests.zip** and send it for review.
+5. Download **ACL_Experiment_02_Preparation_Manifests.zip** only for independent reproduction; compare numerical SHA-256 values with the audited archive.
 
 **No GPU or model download is needed for stage 02a. Do not call Experiment 02 complete after this.**
 
@@ -44,7 +56,7 @@ Read [DESIGN.md](DESIGN.md). Once the CPU manifests have been checked, a separat
 
 ## Archive policy
 
-Generated data, metrics and figures stay in ignored outputs/ until inspected, then should be committed in a dated results folder with full numerical data, CSV, JSON, provenance and **SVG/PDF/300-dpi PNG** figures. The next experiment only starts after this one is explicitly finished.
+**The audited 02a data, metrics, figures and reproduced ZIP are now committed in [results/2026-12-29_cpu_preparation/](results/2026-12-29_cpu_preparation/).** Future GPU/02b outputs must go into a distinct dated result folder with raw metadata, numerical tables, condition-specific caches or cache provenance, and SVG/PDF/300-dpi PNG plots. Do not describe the entire Experiment 02 as finished until the controlled GPU analysis is audited.
 
 ## Alternative command-line run (CPU)
 
