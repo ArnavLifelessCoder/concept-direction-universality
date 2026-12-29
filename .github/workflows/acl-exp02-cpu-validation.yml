@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install CPU scientific dependency
+        run: python -m pip install -q numpy
       - name: Syntax check
         run: python -m compileall -q acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/
       - name: Validate Kaggle notebook JSON and Python syntax
@@ -28,19 +30,25 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          p = Path("acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/notebooks/02a_prepare_controls_and_holdouts.ipynb")
-          data = json.loads(p.read_text(encoding="utf-8"))
-          assert data["nbformat"] == 4
-          n = 0
-          for cell in data["cells"]:
-              if cell["cell_type"] == "code":
-                  compile("".join(cell["source"]), str(p), "exec")
-                  n += 1
-          assert n >= 5, n
-          print(f"Notebook JSON and all {n} code cells compiled")
+          folder = Path("acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/notebooks")
+          for p in (folder / "02a_prepare_controls_and_holdouts.ipynb",
+                    folder / "02b_shared_vs_disjoint_gpu_pilot.ipynb"):
+              data = json.loads(p.read_text(encoding="utf-8"))
+              assert data["nbformat"] == 4
+              n = 0
+              for cell in data["cells"]:
+                  if cell["cell_type"] == "code":
+                      compile("".join(cell["source"]), str(p), "exec")
+                      n += 1
+              assert n >= 5, (p, n)
+              print(f"{p.name}: all {n} code cells compiled")
           PY
       - name: Synthetic unit tests (CPU only)
         run: python acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/tests/test_exp02_controls.py
+      - name: Experiment 02b synthetic analysis and archived-data checksum tests
+        run: python acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/tests/test_exp02b_gpu_pilot.py
+      - name: Experiment 02b real input preflight (NO model/GPU)
+        run: python acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/exp02b_gpu_pilot.py --preflight-only
       - name: Prepare from original repository datasets (CPU only)
         run: python acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/exp02_controls.py
       - name: Verify counts, strict holdouts, benign-control overlap
