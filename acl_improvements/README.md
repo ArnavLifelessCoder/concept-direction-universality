@@ -5,9 +5,9 @@
 | Folder | Very short description | Status |
 |---|---|---|
 | **[01_LODO_Geometry__CrossDomain](experiments/01_LODO_Geometry__CrossDomain/)** | **Old vs LODO vs random — 36 layers** | **Complete** |
-| **[02_DatasetControls__DisjointHoldouts](experiments/02_DatasetControls__DisjointHoldouts/)** | **Shared controls vs disjoint + strict holdouts** | **Scaffold ready; not run** |
+| **[02_DatasetControls__DisjointHoldouts](experiments/02_DatasetControls__DisjointHoldouts/)** | **Shared controls vs disjoint + strict holdouts** | **02a CPU complete (audited); 02b GPU pending** |
 
-Open the numbered folder above for **both notebooks, the validated 72-layer-by-concept table, random baseline, sample counts, paper SVG figures, and verification notes**. This is the canonical entry point; older `completed_results/` and `notebooks/` paths remain available to avoid breaking previous links.
+Open the numbered folders above for **Experiment 01's 36-layer analysis and Experiment 02a's audited CPU preparation**. Experiment 02a has its complete dataset/holdout manifests, QA reports and SVG/PDF/PNG figure archive under its dated results directory. This is NOT a completed GPU/LODO comparison. This is the canonical entry point; older `completed_results/` and `notebooks/` paths remain available to avoid breaking previous links.
 
 This folder contains **new ACL validation experiments only**. The original
 `src/`, `notebooks/`, `paper/` and published reports are left untouched.
