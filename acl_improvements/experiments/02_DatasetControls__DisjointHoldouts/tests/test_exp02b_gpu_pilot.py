@@ -20,7 +20,8 @@ class Test02bPreflight(unittest.TestCase):
         audit, groups = m.preflight()
         self.assertEqual(audit["core_sha256_files"], 18)
         self.assertEqual(audit["heldout_prompts_not_extracted"], 160)
-        self.assertEqual(audit["refusal_pairs_per_domain"], 280)
+        self.assertEqual(audit["refusal_pairs_per_domain"], 70)
+        self.assertEqual(sum(len(rows) for rows in groups["shared"].values()), 280)
         self.assertEqual(set(groups), {"shared", "disjoint"})
         self.assertEqual(set(groups["shared"]), set(m.DOMAINS))
         self.assertEqual(
