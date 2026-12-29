@@ -2,6 +2,12 @@
 
 **Status: Stage 02a CPU preparation COMPLETE (29 Dec 2026), independently audited; Stage 02b GPU extraction NOT RUN.**
 
+## Experiment 02b — next: three-layer GPU pilot (ready to run; NOT yet run)
+
+**[Import the Experiment 02b Kaggle GPU notebook](notebooks/02b_shared_vs_disjoint_gpu_pilot.ipynb)**. Set **GPU T4** (T4×2 also works), Internet ON and Run All. The notebook first verifies all 18 audited 02a core-file hashes and runs CPU synthetic tests; it then loads Qwen2.5-3B-Instruct 4-bit **once** and extracts layers **5, 18, 30** for both refusal conditions. It computes matched-sample reliability, original geometry metrics, and paired exploratory differences, saving original condition-separated activation tensors plus JSON/CSV and SVG/PDF/PNG figures.
+
+Expected downloadable output: `ACL_Experiment_02b_GPU_Pilot.zip` (48 `.pt` activation caches plus provenance, 3×3 figure files, checksums and numeric reports). **Upload the ZIP here before interpreting any results.** This does not process heldout evaluation prompts, run Arnav's broader replication notebook, or claim controlled domain matching. The benign pools differ sharply in diversity (shared: 43 unique controls/domain; disjoint: 12–13/domain), so this is a sensitivity pilot only. Bootstraps are descriptive, not calibrated significance tests under repeated benign-control dependence. Source code: [exp02b_gpu_pilot.py](exp02b_gpu_pilot.py), synthetic/real checksum tests: [test_exp02b_gpu_pilot.py](tests/test_exp02b_gpu_pilot.py).
+
 ## Validated Kaggle outputs — co-author start here
 
 - **[Independent archive audit and scientific limitations](results/2026-12-29_cpu_preparation/AUDIT.md)** — 151/151 checks of the original uploaded ZIP passed.
