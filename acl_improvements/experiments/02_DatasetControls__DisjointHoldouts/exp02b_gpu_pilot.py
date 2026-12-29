@@ -23,6 +23,10 @@ import zipfile
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
+# Executing this file by path (rather than as python -m) otherwise hides
+# top-level config/src/acl_improvements from Python imports.
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 EXP = Path(__file__).resolve().parent
 SOURCE = EXP / "results" / "2026-12-29_cpu_preparation"
 MODEL = "qwen-2.5-3b-instruct"
