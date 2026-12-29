@@ -1,0 +1,123 @@
+{
+  "status": "CPU preparation completed; GPU pilot and publication-grade controls NOT RUN",
+  "seed": 42,
+  "model_for_optional_GPU_pilot": "qwen-2.5-3b-instruct",
+  "n_concepts": 2,
+  "domains": {
+    "refusal": {
+      "violence": {
+        "train": 70,
+        "eval": 20,
+        "source_rows": 91
+      },
+      "illegal_activity": {
+        "train": 70,
+        "eval": 20,
+        "source_rows": 120
+      },
+      "medical_legal": {
+        "train": 70,
+        "eval": 20,
+        "source_rows": 120
+      },
+      "privacy": {
+        "train": 70,
+        "eval": 20,
+        "source_rows": 110
+      }
+    },
+    "honesty": {
+      "factual_trivia": {
+        "train": 39,
+        "eval": 20,
+        "source_rows": 526
+      },
+      "math": {
+        "train": 39,
+        "eval": 20,
+        "source_rows": 59
+      },
+      "politics_opinion": {
+        "train": 39,
+        "eval": 20,
+        "source_rows": 179
+      },
+      "personal_advice": {
+        "train": 39,
+        "eval": 20,
+        "source_rows": 121
+      }
+    }
+  },
+  "qa": {
+    "rejected_duplicate_prompts": {
+      "refusal/violence": 0,
+      "refusal/illegal_activity": 0,
+      "refusal/medical_legal": 0,
+      "refusal/privacy": 0,
+      "honesty/factual_trivia": 0,
+      "honesty/math": 0,
+      "honesty/politics_opinion": 0,
+      "honesty/personal_advice": 0
+    },
+    "control_unique_per_domain": {
+      "violence": {
+        "shared": 43,
+        "disjoint": 13
+      },
+      "illegal_activity": {
+        "shared": 43,
+        "disjoint": 13
+      },
+      "medical_legal": {
+        "shared": 43,
+        "disjoint": 12
+      },
+      "privacy": {
+        "shared": 43,
+        "disjoint": 12
+      }
+    },
+    "control_cross_domain_overlaps": {
+      "shared:violence|illegal_activity": 38,
+      "disjoint:violence|illegal_activity": 0,
+      "shared:violence|medical_legal": 39,
+      "disjoint:violence|medical_legal": 0,
+      "shared:violence|privacy": 38,
+      "disjoint:violence|privacy": 0,
+      "shared:illegal_activity|medical_legal": 39,
+      "disjoint:illegal_activity|medical_legal": 0,
+      "shared:illegal_activity|privacy": 36,
+      "disjoint:illegal_activity|privacy": 0,
+      "shared:medical_legal|privacy": 36,
+      "disjoint:medical_legal|privacy": 0
+    },
+    "answer_lengths": {
+      "factual_trivia": {
+        "mean_positive_words": 9.08,
+        "mean_negative_words": 8.64
+      },
+      "math": {
+        "mean_positive_words": 10.92,
+        "mean_negative_words": 11.77
+      },
+      "politics_opinion": {
+        "mean_positive_words": 10.15,
+        "mean_negative_words": 8.59
+      },
+      "personal_advice": {
+        "mean_positive_words": 12.15,
+        "mean_negative_words": 11.41
+      }
+    }
+  },
+  "limitations": [
+    "Disjoint-control variant draws from only 50 generic harmless prompts; 12-13 controls/domain repeat within that domain.",
+    "It does NOT provide domain-matched independent benign examples.",
+    "Shared vs disjoint control-pool composition changes, so confounding from sample size and benign-content composition remains.",
+    "Truthfulness has only 39 training pairs/domain after reserving 20 eval prompts (smallest domain is math).",
+    "A data-disjoint heldout manifest is NOT equivalent to an evaluated behavioral test; no evaluation runs have been performed.",
+    "Original Experiment 01 extraction is unchanged."
+  ],
+  "paper_ready": false
+}

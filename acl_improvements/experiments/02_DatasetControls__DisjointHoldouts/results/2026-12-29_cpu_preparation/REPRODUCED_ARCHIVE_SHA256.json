@@ -1,0 +1,7 @@
+{
+  "source_original_zip_sha256": "1dd29475af8ffd3b0e3328eb52e46f8fa837a3a251bba0f38928e1bf1e445b6d",
+  "reproduced_zip_sha256": "e4002becf1f47c49a7ca762df8d4fb408ac44f02834cb9b6393f0adc31e8fc5e",
+  "matched_original_core_files": 18,
+  "byte_identical_zip_claim": false,
+  "note": "Same 18 numerical and QA files; figures freshly rendered; original user-uploaded ZIP is identified by separate SHA."
+}

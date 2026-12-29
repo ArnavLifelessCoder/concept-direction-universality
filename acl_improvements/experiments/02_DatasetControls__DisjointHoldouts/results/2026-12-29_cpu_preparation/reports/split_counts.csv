@@ -1,0 +1,9 @@
+concept,domain,train,eval,source_rows
+refusal,violence,70,20,91
+refusal,illegal_activity,70,20,120
+refusal,medical_legal,70,20,120
+refusal,privacy,70,20,110
+honesty,factual_trivia,39,20,526
+honesty,math,39,20,59
+honesty,politics_opinion,39,20,179
+honesty,personal_advice,39,20,121
