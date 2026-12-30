@@ -2,6 +2,12 @@
 
 **Status: Stage 02a CPU preparation COMPLETE (29 Dec 2026), independently audited; Stage 02b GPU extraction NOT RUN.**
 
+## Archived GPU pilot (independently validated)
+
+**[Open the full 02b audited results folder](results/2026-12-30_gpu_pilot_3layers/)**. Includes **[complete original per-domain geometry JSON](results/2026-12-30_gpu_pilot_3layers/geometry_results.json)**, **[original geometry CSV](results/2026-12-30_gpu_pilot_3layers/geometry_summary.csv)**, **[paired-difference CSV](results/2026-12-30_gpu_pilot_3layers/paired_deltas_exploratory.csv)**, **[source tensor-file SHA256 manifest](results/2026-12-30_gpu_pilot_3layers/SOURCE_SHA256_MANIFEST.json)**, and **[3 figures in SVG/PDF/PNG](results/2026-12-30_gpu_pilot_3layers/figures/)**. Download the **[numerical and figure archive](results/2026-12-30_gpu_pilot_3layers/Experiment02b_AUDITED_NUMERICAL_AND_FIGURES_ONLY.zip)** for co-author review. Source ZIP and 48 raw `.pt` tensors are **not included** in that numerical-only archive.
+
+**Original raw-tensor source ZIP**: `ACL_Experiment_02b_GPU_Pilot.zip`, SHA256 `dbfda454308c347f79a7e8015e061e31103810e1728dcb44aa027c1585061eef` (16,452,079 bytes). Preserve it separately; once copied locally, run `python results/2026-12-30_gpu_pilot_3layers/verify_original_02b_zip.py --zip /path/to/ACL_Experiment_02b_GPU_Pilot.zip` from this experiment folder. Raw activation tensors are **not yet archived in the GitHub repository**.
+
 ## Experiment 02b — pilot completed and audited; reproduction instructions
 
 **[Import the Experiment 02b Kaggle GPU notebook](notebooks/02b_shared_vs_disjoint_gpu_pilot.ipynb)**. Set **GPU T4** (T4×2 also works), Internet ON and Run All. The notebook first verifies all 18 audited 02a core-file hashes and runs CPU synthetic tests; it then loads Qwen2.5-3B-Instruct 4-bit **once** and extracts layers **5, 18, 30** for both refusal conditions. It computes matched-sample reliability, original geometry metrics, and paired exploratory differences, saving original condition-separated activation tensors plus JSON/CSV and SVG/PDF/PNG figures.

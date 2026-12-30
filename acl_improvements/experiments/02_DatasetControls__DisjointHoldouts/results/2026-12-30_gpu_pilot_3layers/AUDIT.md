@@ -12,7 +12,7 @@
 - Output ZIP: 70 files, including 48 PyTorch tensors (each 70×2048 float32), 8 provenance JSONs, 9 figures (3 each PNG/PDF/SVG), geometry JSON, two CSVs, run metadata, and a SHA manifest covering the 69 other files.
 - **569/569 independent checks passed**, including ZIP CRC, all 69 SHA-256 entries, tensor shape/dtype/finiteness, identical harmful tensors between conditions, matched row identity and input hashes from the **actual uploaded 02a ZIP**, independent recomputation of all geometries, matrices, within/cross-domain reliability, three layers × three paired-bootstrap distributions, and CSV ↔ JSON consistency. Figure files were opened and inspected visually.
 - Original SHA-256 values for the numerical source files are listed in [validation.json](validation.json).
-- **Archival note:** The exact original 16.45 MB ZIP and original 48 raw `.pt` tensor caches were uploaded to the conversation but are **not present as binary blobs in this GitHub results folder**. This folder pins the original file SHA and commits audited numerical summaries; it must not be described as full raw-tensor archival.
+- **Archival note:** The exact original 16.45 MB ZIP and original 48 raw `.pt` tensor caches were uploaded to the conversation but are **not present as binary blobs in this GitHub results folder**. This folder pins the original file SHA and commits exact original machine-readable geometry JSON, CSVs, metadata and a checksum manifest, together with regenerated SVG/PDF/PNG plots. The numerical-only GitHub ZIP does **not** contain the original 48 raw activation tensors and must not be described as full raw-tensor archival.
 
 ## Main findings (descriptive)
 

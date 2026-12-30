@@ -2,7 +2,7 @@
 
 ## ACL experimental extensions — co-author quick access
 
-**[Open numbered experiments](acl_improvements/experiments/README.md)** | **[01_LODO_Geometry__CrossDomain — 36-layer corrected geometry + random baseline](acl_improvements/experiments/01_LODO_Geometry__CrossDomain/)** (complete) | **[02_DatasetControls__DisjointHoldouts — validated CPU data preparation](acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/)** (02a complete, 02b GPU pending).
+**[Open numbered experiments](acl_improvements/experiments/README.md)** | **[01_LODO_Geometry__CrossDomain — 36-layer corrected geometry + random baseline](acl_improvements/experiments/01_LODO_Geometry__CrossDomain/)** (complete) | **[02_DatasetControls__DisjointHoldouts — validated CPU data preparation](acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/)** (02a CPU complete, 02b three-layer GPU pilot audited; full Experiment 02 pending).
 
 The Experiment 01 folder contains the original Kaggle output ZIPs, full numerical results, old-vs-LODO comparisons, both notebooks, and an exact SVG/PDF/PNG paper-figure bundle plus a tested exporter. This ACL branch keeps the original WiML work intact.
 
