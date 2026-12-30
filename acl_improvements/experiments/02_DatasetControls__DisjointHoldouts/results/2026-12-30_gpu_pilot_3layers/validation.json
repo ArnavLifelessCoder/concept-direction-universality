@@ -1,0 +1,178 @@
+{
+  "experiment": "02b",
+  "status": "THREE_LAYER_GPU_SENSITIVITY_PILOT_AUDITED; NOT_FINAL",
+  "run_date": "2026-12-30",
+  "archive_sha256": "dbfda454308c347f79a7e8015e061e31103810e1728dcb44aa027c1585061eef",
+  "archive_name": "ACL_Experiment_02b_GPU_Pilot.zip",
+  "archive_size_bytes": 16452079,
+  "archive_regular_files": 70,
+  "archive_manifest_hashes_verified": 69,
+  "independent_numerical_integrity_checks": 569,
+  "independent_check_failures": 0,
+  "orig_run_git_commit": "b262f6e7e67fdc94b06053d06ad87db4754b2896",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "quantization": "4bit",
+  "backend": "HuggingFace model.layers post-layer forward-hook",
+  "transformers": "4.57.6",
+  "torch": "2.11.0+cu130",
+  "bitsandbytes": "0.51.0",
+  "layers": [
+    5,
+    18,
+    30
+  ],
+  "seed": 42,
+  "n_domain_harmful_prompts": 70,
+  "domains": [
+    "violence",
+    "illegal_activity",
+    "medical_legal",
+    "privacy"
+  ],
+  "benign_distinct_controls": {
+    "shared": [
+      43,
+      43,
+      43,
+      43
+    ],
+    "disjoint": [
+      13,
+      13,
+      12,
+      12
+    ]
+  },
+  "source_02a_zip_sha256": "1dd29475af8ffd3b0e3328eb52e46f8fa837a3a251bba0f38928e1bf1e445b6d",
+  "source_file_sha256": {
+    "geometry_results.json": "a08484da575f2ce69a66305b71217707883a0c5f7c733e433bfa4615e485dd22",
+    "geometry_summary.csv": "480a83d116f68a3bc6ef9bdaff2e9d373e00949f3dfb12866347c46d52a55d40",
+    "paired_deltas_exploratory.csv": "fb09dcd6c98c1791f80a5eeb7f093827f9614d253ca656a341aee1787d315af7",
+    "run_metadata.json": "5b592fa7a0fb347c157459bb955b8e5ec5b1f75237be9b7ea41fa810a665c4db",
+    "SHA256_MANIFEST.json": "e6d032759bf2a15841e9480b533584ffc0688fe0854d2ea3413635266f60d139"
+  },
+  "counts": {
+    "activation_tensors": 48,
+    "activation_shape": [
+      70,
+      2048
+    ],
+    "figures_png": 3,
+    "figures_svg": 3,
+    "figures_pdf": 3,
+    "provenance_json": 8
+  },
+  "negative_caches_bit_identical_across_conditions": true,
+  "provenance_rows_match_02a_dataset": true,
+  "source_records_SHA256_match_02a": true,
+  "heldout_example_extraction": false,
+  "caveats": [
+    "Within-domain benign controls repeat and do not approximate 70 independent positive examples.",
+    "Shared and disjoint conditions differ in unique benign count (43 vs 12-13), frequency and topic distribution.",
+    "Bootstrap intervals resample harmful rows while repeating benign-control values; they are exploratory descriptive ranges, not calibrated independent-sample CIs.",
+    "This is a prompt-based harmless-minus-harmful contrast, not a direct refusal-response behavioral measure.",
+    "No 36-layer sweep, alternative seed allocations, domain-matched controls, or steering evaluation has been performed.",
+    "The original activation ZIP is preserved as user-uploaded file with SHA256; it is NOT stored as a binary on GitHub by this textual commit."
+  ],
+  "numerical_summary": [
+    {
+      "layer": 5,
+      "shared_lodo": 0.8204618464070788,
+      "disjoint_lodo": 0.7245698805878689,
+      "shared_pairwise": 0.7466665194377345,
+      "disjoint_pairwise": 0.629589906685068,
+      "shared_reliability": 0.876477812134421,
+      "disjoint_reliability": 0.9013816694052084,
+      "shared_cross_n35": 0.7028936348197893,
+      "disjoint_cross_n35": 0.6003298926810496
+    },
+    {
+      "layer": 18,
+      "shared_lodo": 0.83098448100715,
+      "disjoint_lodo": 0.791630862294014,
+      "shared_pairwise": 0.7594484806520856,
+      "disjoint_pairwise": 0.7103121937813225,
+      "shared_reliability": 0.9436612456267554,
+      "disjoint_reliability": 0.9464585590109158,
+      "shared_cross_n35": 0.7389196418433357,
+      "disjoint_cross_n35": 0.6914689532916687
+    },
+    {
+      "layer": 30,
+      "shared_lodo": 0.8667073337359981,
+      "disjoint_lodo": 0.8154918746381633,
+      "shared_pairwise": 0.8042651053527398,
+      "disjoint_pairwise": 0.7371387431181566,
+      "shared_reliability": 0.9431924794019548,
+      "disjoint_reliability": 0.9494638808044003,
+      "shared_cross_n35": 0.7814971687815129,
+      "disjoint_cross_n35": 0.7191515787598394
+    }
+  ],
+  "paired_differences": [
+    {
+      "layer": 5,
+      "metric": "mean_lodo",
+      "delta": 0.09589196581920989,
+      "lower": 0.012604337978573233,
+      "upper": 0.14719839438338217
+    },
+    {
+      "layer": 5,
+      "metric": "mean_pairwise",
+      "delta": 0.11707661275266656,
+      "lower": 0.01569679473986326,
+      "upper": 0.17196238958684018
+    },
+    {
+      "layer": 5,
+      "metric": "mean_self_inclusive",
+      "delta": 0.05122954859014306,
+      "lower": 0.0064679749448833266,
+      "upper": 0.07605666758784173
+    },
+    {
+      "layer": 18,
+      "metric": "mean_lodo",
+      "delta": 0.03935361871313603,
+      "lower": 0.01892120436275298,
+      "upper": 0.05788277507351088
+    },
+    {
+      "layer": 18,
+      "metric": "mean_pairwise",
+      "delta": 0.0491362868707631,
+      "lower": 0.021923851608812245,
+      "upper": 0.07228242016454171
+    },
+    {
+      "layer": 18,
+      "metric": "mean_self_inclusive",
+      "delta": 0.020558833975346635,
+      "lower": 0.009212000337502265,
+      "upper": 0.0307313225461165
+    },
+    {
+      "layer": 30,
+      "metric": "mean_lodo",
+      "delta": 0.05121545909783476,
+      "lower": 0.02415946344387243,
+      "upper": 0.06987238438081328
+    },
+    {
+      "layer": 30,
+      "metric": "mean_pairwise",
+      "delta": 0.06712636223458313,
+      "lower": 0.031085329013098035,
+      "upper": 0.08952220052542474
+    },
+    {
+      "layer": 30,
+      "metric": "mean_self_inclusive",
+      "delta": 0.027492079496097666,
+      "lower": 0.01287262388736675,
+      "upper": 0.03746856137607975
+    }
+  ]
+}

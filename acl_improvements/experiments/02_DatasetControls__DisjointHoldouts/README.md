@@ -2,11 +2,17 @@
 
 **Status: Stage 02a CPU preparation COMPLETE (29 Dec 2026), independently audited; Stage 02b GPU extraction NOT RUN.**
 
-## Experiment 02b — next: three-layer GPU pilot (ready to run; NOT yet run)
+## Experiment 02b — pilot completed and audited; reproduction instructions
 
 **[Import the Experiment 02b Kaggle GPU notebook](notebooks/02b_shared_vs_disjoint_gpu_pilot.ipynb)**. Set **GPU T4** (T4×2 also works), Internet ON and Run All. The notebook first verifies all 18 audited 02a core-file hashes and runs CPU synthetic tests; it then loads Qwen2.5-3B-Instruct 4-bit **once** and extracts layers **5, 18, 30** for both refusal conditions. It computes matched-sample reliability, original geometry metrics, and paired exploratory differences, saving original condition-separated activation tensors plus JSON/CSV and SVG/PDF/PNG figures.
 
 Expected downloadable output: `ACL_Experiment_02b_GPU_Pilot.zip` (48 `.pt` activation caches plus provenance, 3×3 figure files, checksums and numeric reports). **Upload the ZIP here before interpreting any results.** This does not process heldout evaluation prompts, run Arnav's broader replication notebook, or claim controlled domain matching. The benign pools differ sharply in diversity (shared: 43 unique controls/domain; disjoint: 12–13/domain), so this is a sensitivity pilot only. Bootstraps are descriptive, not calibrated significance tests under repeated benign-control dependence. Source code: [exp02b_gpu_pilot.py](exp02b_gpu_pilot.py), synthetic/real checksum tests: [test_exp02b_gpu_pilot.py](tests/test_exp02b_gpu_pilot.py).
+
+## Experiment 02b — audited three-layer GPU sensitivity pilot (30 December 2026)
+
+**[Open audited results](results/2026-12-30_gpu_pilot_3layers/)** — independently verified **569 / 569 checks** from the user-uploaded Qwen activations at layers **5, 18, 30**. [Audit](results/2026-12-30_gpu_pilot_3layers/AUDIT.md), [complete machine-readable summary](results/2026-12-30_gpu_pilot_3layers/validation.json), and [results table](results/2026-12-30_gpu_pilot_3layers/geometry_summary_independent.csv).
+
+**Observed shared vs disjoint LODO**: L5 **0.8205 vs 0.7246**, L18 **0.8310 vs 0.7916**, L30 **0.8667 vs 0.8155**. All are still high, but shared-control alignment is higher. Not causal isolation: the disjoint condition has only 12–13 unique generic controls/domain rather than the shared condition's 43, and benign controls repeat within domains. The originally uploaded binary tensor ZIP (16.45 MB, SHA pinned in audit) has **not been uploaded as a GitHub binary** in this stage; it must be preserved separately. **02b is a validated 3-layer pilot; Experiment 02 final is still open.**
 
 ## Validated Kaggle outputs — co-author start here
 
