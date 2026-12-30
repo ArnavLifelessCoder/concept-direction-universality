@@ -1,0 +1,47 @@
+name: Export audited Experiment 02b numerical results and plots
+
+on:
+  push:
+    branches: [acl-maintrack-experiments]
+    paths:
+      - 'acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/results/2026-12-30_gpu_pilot_3layers/*.zlib'
+      - 'acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/results/2026-12-30_gpu_pilot_3layers/exp02b_export_numeric_and_figures.py'
+      - '.github/workflows/acl-exp02b-export-audited.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decode-export-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: acl-maintrack-experiments
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install plot dependencies
+        run: python -m pip install -q matplotlib
+      - name: Decompress original geometry JSON and exact original CSVs; export figures
+        env:
+          MPLBACKEND: Agg
+        run: python acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/results/2026-12-30_gpu_pilot_3layers/exp02b_export_numeric_and_figures.py
+      - name: Commit verified numerical sources, figures and numerical-only ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          R=acl_improvements/experiments/02_DatasetControls__DisjointHoldouts/results/2026-12-30_gpu_pilot_3layers
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$R/geometry_results.json" "$R/run_metadata.json" "$R/SOURCE_SHA256_MANIFEST.json" "$R/geometry_summary.csv" "$R/paired_deltas_exploratory.csv" "$R/NUMERICAL_ARCHIVE_SHA256.txt" "$R/Experiment02b_AUDITED_NUMERICAL_AND_FIGURES_ONLY.zip" "$R/figures"
+          if git diff --cached --quiet; then
+            echo "Already archived; no changes"
+          else
+            git diff --cached --stat
+            git commit -m "Archive exact original Experiment 02b geometry CSV JSON and regenerated vector/raster figures"
+            git push origin HEAD:acl-maintrack-experiments
+          fi
