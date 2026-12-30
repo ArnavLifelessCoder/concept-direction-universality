@@ -1,0 +1,52 @@
+{
+  "status": "02b 3-layer GPU SENSITIVITY PILOT (not a paper-ready result)",
+  "source": {
+    "original_zip_sha256": "1dd29475af8ffd3b0e3328eb52e46f8fa837a3a251bba0f38928e1bf1e445b6d",
+    "core_sha256_files": 18,
+    "refusal_pairs_per_domain": 70,
+    "heldout_prompts_not_extracted": 160,
+    "distinct_benign_controls": {
+      "shared": {
+        "violence": 43,
+        "illegal_activity": 43,
+        "medical_legal": 43,
+        "privacy": 43
+      },
+      "disjoint": {
+        "violence": 13,
+        "illegal_activity": 13,
+        "medical_legal": 12,
+        "privacy": 12
+      }
+    }
+  },
+  "extraction": {
+    "model": "qwen-2.5-3b-instruct",
+    "hf_id": "Qwen/Qwen2.5-3B-Instruct",
+    "hf_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "torch_version": "2.11.0+cu130",
+    "transformers_version": "4.57.6",
+    "bitsandbytes_version": "0.51.0",
+    "layers": [
+      5,
+      18,
+      30
+    ],
+    "quantization": "4bit",
+    "batch_size": 4,
+    "max_tokens": 512,
+    "token_position": "last",
+    "padding_side": "right",
+    "method": "huggingface model.layers post-layer forward-hook",
+    "contrast_sign": "positive harmless - negative harmful",
+    "seed": 42,
+    "git_commit": "b262f6e7e67fdc94b06053d06ad87db4754b2896"
+  },
+  "limitations": [
+    "Shared vs disjoint changes benign sample diversity and topics.",
+    "Control prompts repeat heavily within domain; IID inference invalid.",
+    "Exploratory bootstrap percentiles are NOT calibrated confidence intervals.",
+    "No behavior or held-out steering was measured.",
+    "Only layers 5,18,30; not a 36-layer result."
+  ]
+}

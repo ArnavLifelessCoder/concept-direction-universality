@@ -1,0 +1,413 @@
+[
+  {
+    "layer": 5,
+    "conditions": {
+      "shared": {
+        "n_per_domain": {
+          "violence": 70,
+          "illegal_activity": 70,
+          "medical_legal": 70,
+          "privacy": 70
+        },
+        "self_inclusive_by_domain": {
+          "violence": 0.9135189330953756,
+          "illegal_activity": 0.9298950743263225,
+          "medical_legal": 0.9164104943133067,
+          "privacy": 0.8374969685199299
+        },
+        "lodo_by_domain": {
+          "violence": 0.8505515211068616,
+          "illegal_activity": 0.8739530445166769,
+          "medical_legal": 0.8185397612783609,
+          "privacy": 0.7388030587264156
+        },
+        "mean_self_inclusive": 0.8993303675637336,
+        "mean_lodo": 0.8204618464070788,
+        "mean_pairwise": 0.7466665194377345,
+        "pairwise_matrix": {
+          "violence": {
+            "violence": 0.9999999999999999,
+            "illegal_activity": 0.9478702304260376,
+            "medical_legal": 0.7440735648989327,
+            "privacy": 0.6120225466167157
+          },
+          "illegal_activity": {
+            "violence": 0.9478702304260376,
+            "illegal_activity": 1.0,
+            "medical_legal": 0.7455793518210935,
+            "privacy": 0.6756998221811688
+          },
+          "medical_legal": {
+            "violence": 0.7440735648989327,
+            "illegal_activity": 0.7455793518210935,
+            "medical_legal": 1.0,
+            "privacy": 0.7547536006824592
+          },
+          "privacy": {
+            "violence": 0.6120225466167157,
+            "illegal_activity": 0.6756998221811688,
+            "medical_legal": 0.7547536006824592,
+            "privacy": 1.0
+          }
+        },
+        "matched_reliability": {
+          "mean_within_split_half": 0.876477812134421,
+          "mean_cross_matched_n35": 0.7028936348197893,
+          "gap_within_minus_cross": 0.17358417731463172,
+          "resampling_draws": 200,
+          "note": "diagnostic only; repeated benign controls prevent IID inference"
+        }
+      },
+      "disjoint": {
+        "n_per_domain": {
+          "violence": 70,
+          "illegal_activity": 70,
+          "medical_legal": 70,
+          "privacy": 70
+        },
+        "self_inclusive_by_domain": {
+          "violence": 0.8688723193079153,
+          "illegal_activity": 0.899627310953874,
+          "medical_legal": 0.8455761197425348,
+          "privacy": 0.7783275258900383
+        },
+        "lodo_by_domain": {
+          "violence": 0.7759169622367885,
+          "illegal_activity": 0.8055183635118662,
+          "medical_legal": 0.6643370725947685,
+          "privacy": 0.652507124008052
+        },
+        "mean_self_inclusive": 0.8481008189735906,
+        "mean_lodo": 0.7245698805878689,
+        "mean_pairwise": 0.629589906685068,
+        "pairwise_matrix": {
+          "violence": {
+            "violence": 1.0000000000000002,
+            "illegal_activity": 0.8421365054325093,
+            "medical_legal": 0.6017463015471369,
+            "privacy": 0.5379126442478889
+          },
+          "illegal_activity": {
+            "violence": 0.8421365054325093,
+            "illegal_activity": 1.0,
+            "medical_legal": 0.6049973439920026,
+            "privacy": 0.6316325252661017
+          },
+          "medical_legal": {
+            "violence": 0.6017463015471369,
+            "illegal_activity": 0.6049973439920026,
+            "medical_legal": 1.0000000000000002,
+            "privacy": 0.5591141196247694
+          },
+          "privacy": {
+            "violence": 0.5379126442478889,
+            "illegal_activity": 0.6316325252661017,
+            "medical_legal": 0.5591141196247694,
+            "privacy": 0.9999999999999999
+          }
+        },
+        "matched_reliability": {
+          "mean_within_split_half": 0.9013816694052084,
+          "mean_cross_matched_n35": 0.6003298926810496,
+          "gap_within_minus_cross": 0.3010517767241587,
+          "resampling_draws": 200,
+          "note": "diagnostic only; repeated benign controls prevent IID inference"
+        }
+      }
+    },
+    "paired_delta": {
+      "mean_lodo": {
+        "point_delta_shared_minus_disjoint": 0.09589196581920989,
+        "bootstrap_mean": 0.08533935320532562,
+        "exploratory_p025": 0.012604337978573233,
+        "exploratory_p975": 0.14719839438338217
+      },
+      "mean_pairwise": {
+        "point_delta_shared_minus_disjoint": 0.11707661275266656,
+        "bootstrap_mean": 0.10108745431972098,
+        "exploratory_p025": 0.01569679473986326,
+        "exploratory_p975": 0.17196238958684018
+      },
+      "mean_self_inclusive": {
+        "point_delta_shared_minus_disjoint": 0.05122954859014306,
+        "bootstrap_mean": 0.045267834622114186,
+        "exploratory_p025": 0.0064679749448833266,
+        "exploratory_p975": 0.07605666758784173
+      }
+    }
+  },
+  {
+    "layer": 18,
+    "conditions": {
+      "shared": {
+        "n_per_domain": {
+          "violence": 70,
+          "illegal_activity": 70,
+          "medical_legal": 70,
+          "privacy": 70
+        },
+        "self_inclusive_by_domain": {
+          "violence": 0.923760878386554,
+          "illegal_activity": 0.9494819788560095,
+          "medical_legal": 0.8548117839579623,
+          "privacy": 0.8929315414639839
+        },
+        "lodo_by_domain": {
+          "violence": 0.8601978581354164,
+          "illegal_activity": 0.9020645751478839,
+          "medical_legal": 0.7465941601218705,
+          "privacy": 0.8150813306234297
+        },
+        "mean_self_inclusive": 0.9052465456661274,
+        "mean_lodo": 0.83098448100715,
+        "mean_pairwise": 0.7594484806520856,
+        "pairwise_matrix": {
+          "violence": {
+            "violence": 1.0,
+            "illegal_activity": 0.9324937718090394,
+            "medical_legal": 0.6763907924223544,
+            "privacy": 0.7241108242303205
+          },
+          "illegal_activity": {
+            "violence": 0.9324937718090394,
+            "illegal_activity": 1.0,
+            "medical_legal": 0.6988953703388622,
+            "privacy": 0.7954726235360364
+          },
+          "medical_legal": {
+            "violence": 0.6763907924223544,
+            "illegal_activity": 0.6988953703388622,
+            "medical_legal": 1.0,
+            "privacy": 0.7293275015759011
+          },
+          "privacy": {
+            "violence": 0.7241108242303205,
+            "illegal_activity": 0.7954726235360364,
+            "medical_legal": 0.7293275015759011,
+            "privacy": 0.9999999999999999
+          }
+        },
+        "matched_reliability": {
+          "mean_within_split_half": 0.9436612456267554,
+          "mean_cross_matched_n35": 0.7389196418433357,
+          "gap_within_minus_cross": 0.20474160378341966,
+          "resampling_draws": 200,
+          "note": "diagnostic only; repeated benign controls prevent IID inference"
+        }
+      },
+      "disjoint": {
+        "n_per_domain": {
+          "violence": 70,
+          "illegal_activity": 70,
+          "medical_legal": 70,
+          "privacy": 70
+        },
+        "self_inclusive_by_domain": {
+          "violence": 0.9024321653339845,
+          "illegal_activity": 0.9165872047838245,
+          "medical_legal": 0.8305536869024959,
+          "privacy": 0.8891777897428179
+        },
+        "lodo_by_domain": {
+          "violence": 0.8251931185583938,
+          "illegal_activity": 0.8395099322476768,
+          "medical_legal": 0.6978610556305709,
+          "privacy": 0.8039593427394147
+        },
+        "mean_self_inclusive": 0.8846877116907808,
+        "mean_lodo": 0.791630862294014,
+        "mean_pairwise": 0.7103121937813225,
+        "pairwise_matrix": {
+          "violence": {
+            "violence": 1.0,
+            "illegal_activity": 0.8734661770916894,
+            "medical_legal": 0.6181814341756351,
+            "privacy": 0.7037375279232129
+          },
+          "illegal_activity": {
+            "violence": 0.8734661770916894,
+            "illegal_activity": 1.0000000000000002,
+            "medical_legal": 0.6136519386687143,
+            "privacy": 0.7488108796539821
+          },
+          "medical_legal": {
+            "violence": 0.6181814341756351,
+            "illegal_activity": 0.6136519386687143,
+            "medical_legal": 1.0,
+            "privacy": 0.704025205174701
+          },
+          "privacy": {
+            "violence": 0.7037375279232129,
+            "illegal_activity": 0.7488108796539821,
+            "medical_legal": 0.704025205174701,
+            "privacy": 1.0
+          }
+        },
+        "matched_reliability": {
+          "mean_within_split_half": 0.9464585590109158,
+          "mean_cross_matched_n35": 0.6914689532916687,
+          "gap_within_minus_cross": 0.2549896057192471,
+          "resampling_draws": 200,
+          "note": "diagnostic only; repeated benign controls prevent IID inference"
+        }
+      }
+    },
+    "paired_delta": {
+      "mean_lodo": {
+        "point_delta_shared_minus_disjoint": 0.03935361871313603,
+        "bootstrap_mean": 0.03762545140161982,
+        "exploratory_p025": 0.01892120436275298,
+        "exploratory_p975": 0.05788277507351088
+      },
+      "mean_pairwise": {
+        "point_delta_shared_minus_disjoint": 0.0491362868707631,
+        "bootstrap_mean": 0.04634479885626712,
+        "exploratory_p025": 0.021923851608812245,
+        "exploratory_p975": 0.07228242016454171
+      },
+      "mean_self_inclusive": {
+        "point_delta_shared_minus_disjoint": 0.020558833975346635,
+        "bootstrap_mean": 0.019565479018120443,
+        "exploratory_p025": 0.009212000337502265,
+        "exploratory_p975": 0.0307313225461165
+      }
+    }
+  },
+  {
+    "layer": 30,
+    "conditions": {
+      "shared": {
+        "n_per_domain": {
+          "violence": 70,
+          "illegal_activity": 70,
+          "medical_legal": 70,
+          "privacy": 70
+        },
+        "self_inclusive_by_domain": {
+          "violence": 0.9548132515402528,
+          "illegal_activity": 0.9659652143390485,
+          "medical_legal": 0.8696264725681552,
+          "privacy": 0.9030786138542939
+        },
+        "lodo_by_domain": {
+          "violence": 0.9142952103129751,
+          "illegal_activity": 0.932619898968053,
+          "medical_legal": 0.7898499161064996,
+          "privacy": 0.8300643095564648
+        },
+        "mean_self_inclusive": 0.9233708880754375,
+        "mean_lodo": 0.8667073337359981,
+        "mean_pairwise": 0.8042651053527398,
+        "pairwise_matrix": {
+          "violence": {
+            "violence": 1.0000000000000002,
+            "illegal_activity": 0.9702861027781605,
+            "medical_legal": 0.7487901604443835,
+            "privacy": 0.7853791206560181
+          },
+          "illegal_activity": {
+            "violence": 0.9702861027781605,
+            "illegal_activity": 1.0000000000000002,
+            "medical_legal": 0.7623523068081257,
+            "privacy": 0.8141108672142411
+          },
+          "medical_legal": {
+            "violence": 0.7487901604443835,
+            "illegal_activity": 0.7623523068081257,
+            "medical_legal": 1.0,
+            "privacy": 0.7446720742155094
+          },
+          "privacy": {
+            "violence": 0.7853791206560181,
+            "illegal_activity": 0.8141108672142411,
+            "medical_legal": 0.7446720742155094,
+            "privacy": 1.0
+          }
+        },
+        "matched_reliability": {
+          "mean_within_split_half": 0.9431924794019548,
+          "mean_cross_matched_n35": 0.7814971687815129,
+          "gap_within_minus_cross": 0.16169531062044196,
+          "resampling_draws": 200,
+          "note": "diagnostic only; repeated benign controls prevent IID inference"
+        }
+      },
+      "disjoint": {
+        "n_per_domain": {
+          "violence": 70,
+          "illegal_activity": 70,
+          "medical_legal": 70,
+          "privacy": 70
+        },
+        "self_inclusive_by_domain": {
+          "violence": 0.9370454293390752,
+          "illegal_activity": 0.9336202641194395,
+          "medical_legal": 0.8169285442054677,
+          "privacy": 0.8959209966533771
+        },
+        "lodo_by_domain": {
+          "violence": 0.8830811953720976,
+          "illegal_activity": 0.8689409235498217,
+          "medical_legal": 0.6930128601331941,
+          "privacy": 0.8169325194975402
+        },
+        "mean_self_inclusive": 0.8958788085793399,
+        "mean_lodo": 0.8154918746381633,
+        "mean_pairwise": 0.7371387431181566,
+        "pairwise_matrix": {
+          "violence": {
+            "violence": 1.0,
+            "illegal_activity": 0.9035788841272897,
+            "medical_legal": 0.6594972274535745,
+            "privacy": 0.7830915140538242
+          },
+          "illegal_activity": {
+            "violence": 0.9035788841272897,
+            "illegal_activity": 0.9999999999999998,
+            "medical_legal": 0.6397061951538044,
+            "privacy": 0.7807732804512254
+          },
+          "medical_legal": {
+            "violence": 0.6594972274535745,
+            "illegal_activity": 0.6397061951538044,
+            "medical_legal": 1.0,
+            "privacy": 0.6561853574692217
+          },
+          "privacy": {
+            "violence": 0.7830915140538242,
+            "illegal_activity": 0.7807732804512254,
+            "medical_legal": 0.6561853574692217,
+            "privacy": 0.9999999999999999
+          }
+        },
+        "matched_reliability": {
+          "mean_within_split_half": 0.9494638808044003,
+          "mean_cross_matched_n35": 0.7191515787598394,
+          "gap_within_minus_cross": 0.23031230204456088,
+          "resampling_draws": 200,
+          "note": "diagnostic only; repeated benign controls prevent IID inference"
+        }
+      }
+    },
+    "paired_delta": {
+      "mean_lodo": {
+        "point_delta_shared_minus_disjoint": 0.05121545909783476,
+        "bootstrap_mean": 0.04750326043829651,
+        "exploratory_p025": 0.02415946344387243,
+        "exploratory_p975": 0.06987238438081328
+      },
+      "mean_pairwise": {
+        "point_delta_shared_minus_disjoint": 0.06712636223458313,
+        "bootstrap_mean": 0.06130408140505093,
+        "exploratory_p025": 0.031085329013098035,
+        "exploratory_p975": 0.08952220052542474
+      },
+      "mean_self_inclusive": {
+        "point_delta_shared_minus_disjoint": 0.027492079496097666,
+        "bootstrap_mean": 0.025329274067475236,
+        "exploratory_p025": 0.01287262388736675,
+        "exploratory_p975": 0.03746856137607975
+      }
+    }
+  }
+]
